@@ -69,7 +69,7 @@ export default function BlogCard({
         </div>
 
         <div
-          className={`relative z-10 flex h-full flex-col justify-end p-6 md:p-10 ${isLarge ? "max-w-2xl" : ""}`}
+          className={`relative z-10 flex h-full flex-col justify-end p-5 sm:p-6 md:p-10 ${isLarge ? "max-w-2xl" : ""}`}
         >
           <div className="mb-3 flex flex-wrap items-center gap-3 md:mb-4">
             <span className="glass-clear glass-clear--pill px-3 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-primary">
@@ -94,7 +94,7 @@ export default function BlogCard({
             </p>
           ) : null}
 
-          <div className="flex translate-y-2 items-center gap-3 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+          <div className="flex items-center gap-3 opacity-100 transition-all duration-500 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
             <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-primary">
               Read Story
             </span>

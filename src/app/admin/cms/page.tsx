@@ -224,7 +224,7 @@ export default function CMSPage() {
         </button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         {[
           { label: "Sections", value: MEDIA_SECTIONS.length, icon: ImageIcon },
           { label: "Configured", value: configuredCount, icon: CheckCircle2 },

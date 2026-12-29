@@ -71,7 +71,7 @@ export default function OrderDetailPage() {
 
   return (
     <AuthGate role="user">
-    <main className="cinematic-page cinematic-section cinematic-section--b min-h-screen pb-20 pt-28">
+    <main className="cinematic-page cinematic-section cinematic-section--b min-h-screen pb-16 pt-24 sm:pb-20 sm:pt-28">
       <div className="container-page relative z-10">
         <Link
           href="/orders"
@@ -91,11 +91,11 @@ export default function OrderDetailPage() {
             <p className="text-sm text-white/50">{error || "Order not found"}</p>
           </div>
         ) : (
-          <div className="glass-liquid rounded-3xl p-8 md:p-10 max-w-3xl">
-            <div className="flex justify-between items-start">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.35em] text-primary">{order.orderNumber}</p>
-                <h1 className="mt-4 flex items-center gap-4 font-serif text-4xl text-white">
+          <div className="glass-liquid rounded-3xl p-5 sm:p-8 md:p-10 max-w-3xl">
+            <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-start">
+              <div className="min-w-0">
+                <p className="text-[10px] uppercase tracking-[0.35em] text-primary break-all">{order.orderNumber}</p>
+                <h1 className="mt-3 sm:mt-4 flex flex-wrap items-center gap-3 sm:gap-4 font-serif text-2xl sm:text-4xl text-white">
                   {order.orderStatus}
                   {order.orderStatus === "Cancelled" && (
                     <span className="text-xs font-sans font-bold uppercase tracking-widest bg-red-900/30 text-red-400 px-3 py-1 rounded-full border border-red-500/20">
@@ -123,7 +123,7 @@ export default function OrderDetailPage() {
                 </button>
               )}
               {order.orderStatus === "Exchange Requested" && (
-                <div className="text-right">
+                <div className="sm:text-right">
                   <p className="text-[10px] uppercase tracking-widest text-primary font-bold">Exchange Requested</p>
                   <p className="text-[9px] text-white/50 mt-1 uppercase tracking-widest">Waiting for Admin Approval</p>
                 </div>
@@ -140,7 +140,7 @@ export default function OrderDetailPage() {
               <h2 className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Items</h2>
               {order.items.map((item) => (
                 <div key={`${item.productId}-${item.name}`} className="flex gap-4 items-center">
-                  <div className="h-14 w-12 rounded-lg overflow-hidden bg-black/40 border border-white/10">
+                  <div className="h-14 w-12 shrink-0 rounded-lg overflow-hidden bg-black/40 border border-white/10">
                     <img
                       src={item.imageUrl || "/assets/product.jpeg"}
                       alt={item.name}
@@ -178,8 +178,8 @@ export default function OrderDetailPage() {
         )}
 
         {isCancelModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-            <div className="glass-liquid p-8 rounded-3xl max-w-sm w-full text-center shadow-2xl border border-white/10">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+            <div className="glass-liquid p-6 sm:p-8 rounded-3xl max-w-sm w-full max-h-[90vh] overflow-y-auto text-center shadow-2xl border border-white/10">
               <h3 className="font-serif text-3xl text-white mb-4">Cancel Order?</h3>
               <p className="text-sm text-white/60 mb-8 leading-relaxed">
                 Are you sure you want to cancel this order?
@@ -210,8 +210,8 @@ export default function OrderDetailPage() {
         )}
 
         {isExchangeModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-            <div className="glass-liquid p-8 rounded-3xl max-w-sm w-full text-center shadow-2xl border border-white/10">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+            <div className="glass-liquid p-6 sm:p-8 rounded-3xl max-w-sm w-full max-h-[90vh] overflow-y-auto text-center shadow-2xl border border-white/10">
               <h3 className="font-serif text-3xl text-white mb-4">Request Exchange</h3>
               <p className="text-sm text-white/60 mb-6 leading-relaxed">
                 Please tell us why you would like to exchange this order.

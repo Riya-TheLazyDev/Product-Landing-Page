@@ -31,7 +31,7 @@ export default function Subscribe() {
               Join the{" "}
               <span className="text-accent-gold">Inner Circle</span>
             </h2>
-            <p className="mx-auto mb-16 max-w-md text-xs font-light uppercase leading-relaxed tracking-[0.2em] text-white/60 md:text-sm">
+            <p className="mx-auto mb-10 max-w-md text-xs font-light uppercase leading-relaxed tracking-[0.2em] text-white/60 sm:mb-16 md:text-sm">
               Receive exclusive access to new collection launches and private olfactory events.
             </p>
 
@@ -50,12 +50,12 @@ export default function Subscribe() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="ENTER YOUR EMAIL"
-                    className="w-full bg-transparent border-b border-white/10 py-4 px-0 text-[10px] tracking-[0.3em] text-white focus:outline-none focus:border-primary transition-colors placeholder:text-white/10 uppercase font-bold"
+                    className="w-full bg-transparent border-b border-white/10 py-4 pl-0 pr-16 text-[10px] tracking-[0.25em] sm:tracking-[0.3em] text-white focus:outline-none focus:border-primary transition-colors placeholder:text-white/25 uppercase font-bold"
                     required
                   />
                   <button
                     type="submit"
-                    className="absolute right-0 bottom-4 text-[10px] tracking-[0.3em] font-bold text-primary hover:text-white transition-colors"
+                    className="absolute right-0 bottom-3 px-2 py-1 text-[10px] tracking-[0.3em] font-bold text-primary hover:text-white transition-colors"
                   >
                     JOIN
                   </button>

@@ -262,7 +262,7 @@ export default function ProductsPage() {
             Add, edit and manage all your products
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <button className="flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white/70 transition-all hover:bg-white/[0.05]">
             <Download size={14} className="text-primary/60" />
             Export
@@ -320,9 +320,9 @@ export default function ProductsPage() {
         ))}
       </div>
 
-      <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6">
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-          <div className="flex flex-col sm:flex-row items-center gap-4 flex-1 max-w-4xl">
+      <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-4 sm:p-6">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-6">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 flex-1 max-w-4xl">
             <div className="relative flex-1 w-full">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" size={16} />
               <input
@@ -372,7 +372,7 @@ export default function ProductsPage() {
               Filter
             </button>
           </div>
-          <div className="flex items-center gap-3 ml-auto">
+          <div className="flex items-center gap-3 xl:ml-auto">
             <span className="text-[10px] uppercase tracking-widest text-white/20 font-bold whitespace-nowrap">Sort by:</span>
             <select className="rounded-xl border border-white/[0.05] bg-white/[0.02] px-4 py-2.5 text-[11px] text-white/60 focus:outline-none">
               <option>Newest</option>
@@ -523,7 +523,7 @@ export default function ProductsPage() {
           <p className="text-[10px] text-white/20 uppercase tracking-widest font-bold">
             Showing {filteredProducts.length} of {products.length} products
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
              <button className="p-2 rounded-lg border border-white/[0.05] text-white/20 hover:text-white transition-all">
                 <ChevronLeft size={16} />
              </button>
@@ -534,7 +534,7 @@ export default function ProductsPage() {
                 <ChevronRight size={16} />
              </button>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
              <span className="text-[10px] text-white/20 uppercase tracking-widest font-bold">10 / page</span>
              <ChevronDown size={14} className="text-white/20" />
           </div>
@@ -557,7 +557,7 @@ export default function ProductsPage() {
               transition={{ duration: 0.2 }}
               className="bg-[#050308] border border-white/[0.05] rounded-3xl w-full max-w-2xl shadow-[0_0_80px_rgba(0,0,0,0.8)] relative overflow-hidden"
             >
-              <div className="flex items-center justify-between border-b border-white/[0.05] px-8 py-5 bg-[#0a0810]">
+              <div className="flex items-center justify-between border-b border-white/[0.05] px-5 sm:px-8 py-4 sm:py-5 bg-[#0a0810]">
                 <h2 className="text-lg font-serif text-white tracking-wide">
                   {editingProduct ? "Edit Product" : "Add Product"}
                 </h2>
@@ -569,7 +569,7 @@ export default function ProductsPage() {
                 </button>
               </div>
 
-              <div className="p-8 space-y-5 max-h-[70vh] overflow-y-auto custom-scrollbar">
+              <div className="p-5 sm:p-8 space-y-5 max-h-[70dvh] overflow-y-auto custom-scrollbar">
                 {formError ? (
                   <p className="text-xs text-red-300 rounded-xl border border-red-400/20 bg-red-500/10 px-4 py-3">
                     {formError}
@@ -608,7 +608,7 @@ export default function ProductsPage() {
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Price *</label>
                     <input
@@ -633,7 +633,7 @@ export default function ProductsPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Category *</label>
                     <select
@@ -663,7 +663,7 @@ export default function ProductsPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-[10px] uppercase tracking-widest text-white/40 font-bold">SKU</label>
                     <input
@@ -708,7 +708,7 @@ export default function ProductsPage() {
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-3 border-t border-white/[0.05] px-8 py-5 bg-[#0a0810]">
+              <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/[0.05] px-5 sm:px-8 py-4 sm:py-5 bg-[#0a0810]">
                 <button
                   onClick={() => setIsEditorOpen(false)}
                   className="px-5 py-2.5 rounded-xl border border-white/[0.05] text-[10px] font-bold uppercase tracking-wider text-white/50 hover:text-white"

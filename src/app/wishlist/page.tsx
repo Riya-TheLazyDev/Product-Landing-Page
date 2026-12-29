@@ -11,11 +11,11 @@ export default function WishlistPage() {
 
   return (
     <AuthGate role="user">
-      <main className="cinematic-page cinematic-section cinematic-section--a min-h-screen pb-20 pt-28">
+      <main className="cinematic-page cinematic-section cinematic-section--a min-h-screen pb-16 pt-24 sm:pb-20 sm:pt-28">
         <div className="environment-scene environment-scene--waterfall" />
         <div className="container-page relative z-10">
           <p className="subtitle-luxury mb-5">Saved Rituals</p>
-          <h1 className="title-luxury mb-6 text-5xl text-white md:text-7xl">
+          <h1 className="title-luxury mb-6 text-3xl sm:text-5xl text-white md:text-7xl">
             Wishlist
           </h1>
           <p className="text-editorial mb-12 max-w-xl text-xs uppercase tracking-[0.35em]">
@@ -23,7 +23,7 @@ export default function WishlistPage() {
           </p>
 
           {wishlistItems.length === 0 ? (
-            <div className="glass-liquid max-w-2xl rounded-3xl p-10 text-center">
+            <div className="glass-liquid max-w-2xl rounded-3xl p-6 sm:p-10 text-center">
               <Heart className="mx-auto mb-6 text-primary" size={28} strokeWidth={1} />
               <h2 className="mb-4 font-serif text-3xl text-white">
                 Nothing saved yet
@@ -53,7 +53,7 @@ export default function WishlistPage() {
                         e.stopPropagation();
                         toggleWishlist(item);
                       }}
-                      className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/40 border border-white/10 text-white/40 hover:text-red-400 hover:border-red-400/20 transition-all duration-300 opacity-0 group-hover:opacity-100"
+                      className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-black/50 border border-white/10 text-white/60 hover:text-red-400 hover:border-red-400/20 transition-all duration-300 opacity-100 md:opacity-0 md:group-hover:opacity-100"
                       aria-label="Remove item"
                     >
                       <Trash2 size={14} />

@@ -12,11 +12,11 @@ export default function OrdersPage() {
 
   return (
     <AuthGate role="user">
-    <main className="cinematic-page cinematic-section cinematic-section--b min-h-screen pb-20 pt-28">
+    <main className="cinematic-page cinematic-section cinematic-section--b min-h-screen pb-16 pt-24 sm:pb-20 sm:pt-28">
       <div className="environment-scene environment-scene--rain" />
       <div className="container-page relative z-10">
         <p className="subtitle-luxury mb-5">Private Client</p>
-        <h1 className="title-luxury mb-6 text-5xl text-white md:text-7xl">
+        <h1 className="title-luxury mb-6 text-3xl sm:text-5xl text-white md:text-7xl">
           My Orders
         </h1>
         <p className="text-editorial mb-12 max-w-xl text-xs uppercase tracking-[0.35em]">
@@ -61,7 +61,7 @@ export default function OrdersPage() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.08 }}
-                className="glass-liquid rounded-3xl p-6 md:p-8"
+                className="glass-liquid rounded-3xl p-5 sm:p-6 md:p-8"
               >
                 <Link href={`/orders/${order.id}`} className="block">
                   <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -69,7 +69,7 @@ export default function OrdersPage() {
                       <p className="text-[10px] uppercase tracking-[0.35em] text-primary">
                         {order.orderNumber}
                       </p>
-                      <h2 className="mt-3 flex items-center gap-3 font-serif text-3xl text-white">
+                      <h2 className="mt-3 flex flex-wrap items-center gap-3 font-serif text-2xl sm:text-3xl text-white">
                         {order.orderStatus}
                         {order.orderStatus === "Cancelled" && (
                           <span className="text-[10px] font-sans font-bold uppercase tracking-widest bg-red-900/30 text-red-400 px-2.5 py-1 rounded-full border border-red-500/20">

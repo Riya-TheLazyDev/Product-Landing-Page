@@ -62,7 +62,7 @@ export default function PdpAddToCart({ product }: Props) {
         </div>
       </div>
 
-      <div className="flex gap-4">
+      <div className="flex items-stretch gap-3 sm:gap-4">
         <motion.button
           type="button"
           layout
@@ -78,13 +78,13 @@ export default function PdpAddToCart({ product }: Props) {
             })
           }
           whileTap={{ scale: 0.985 }}
-          className="btn-luxury group relative flex-1 overflow-hidden py-5 flex items-center justify-center gap-4"
+          className="btn-luxury group relative flex-1 min-w-0 overflow-hidden !px-4 !py-4 sm:!px-8 sm:!py-5 md:!px-12 flex items-center justify-center gap-2.5 sm:gap-4"
         >
           <ShoppingBag
             size={18}
-            className="transition-transform duration-700 group-hover:-translate-y-0.5"
+            className="shrink-0 transition-transform duration-700 group-hover:-translate-y-0.5"
           />
-          <span className="text-xs uppercase tracking-[0.3em] font-bold">
+          <span className="truncate text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] font-bold">
             Add to collection
           </span>
         </motion.button>
@@ -100,7 +100,7 @@ export default function PdpAddToCart({ product }: Props) {
             })
           }
           whileTap={{ scale: 0.95 }}
-          className={`px-5 rounded-none border transition-all duration-700 flex items-center justify-center ${
+          className={`shrink-0 px-4 sm:px-5 rounded-none border transition-all duration-700 flex items-center justify-center ${
             wishlisted
               ? "border-primary/50 bg-primary/10 text-primary shadow-[0_0_32px_-12px_rgba(214,195,165,0.35)]"
               : "border-white/10 text-white/45 hover:border-white/20 hover:text-white"

@@ -76,19 +76,19 @@ export default function CollectionProductCard({
             src={image || "/assets/product.jpeg"}
             alt={name}
             fill
-            className="collection-card__image object-contain p-6 pb-16 transition-transform duration-[1.2s] ease-[0.16,1,0.3,1] group-hover/card:scale-105 group-hover/card:-translate-y-1"
-            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 220px"
+            className="collection-card__image object-contain p-4 pb-16 transition-transform duration-[1.2s] ease-[0.16,1,0.3,1] group-hover/card:scale-105 group-hover/card:-translate-y-1 sm:p-6 sm:pb-16"
+            sizes="(max-width: 374px) 92vw, (max-width: 640px) 46vw, (max-width: 1024px) 30vw, 220px"
           />
         </div>
         <div className="collection-card__footer">
-          <div className="min-w-0 pr-12">
-            <h3 className="truncate font-sans text-sm font-semibold tracking-wide text-white md:text-[15px]">
+          <div className="min-w-0 pr-9 sm:pr-12">
+            <h3 className="truncate font-sans text-xs font-semibold tracking-wide text-white sm:text-sm md:text-[15px]">
               {name}
             </h3>
-            <p className="mt-1 truncate text-[10px] font-medium uppercase tracking-[0.12em] text-white/45">
+            <p className="mt-1 truncate text-[9px] font-medium uppercase tracking-[0.1em] text-white/45 sm:text-[10px] sm:tracking-[0.12em]">
               {typeLabel}
             </p>
-            <p className="mt-2 text-sm font-bold text-white">
+            <p className="mt-1.5 text-xs font-bold text-white sm:mt-2 sm:text-sm">
               ${price.toFixed(0)}
             </p>
           </div>

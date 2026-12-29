@@ -250,14 +250,14 @@ export default function ReturnsPage() {
             initial={{ opacity: 0, y: 50, x: "-50%" }}
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: 50, x: "-50%" }}
-            className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 rounded-2xl border border-primary/30 bg-[#0a0810]/90 backdrop-blur-md px-6 py-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex items-center gap-6"
+            className="fixed bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-4xl rounded-2xl border border-primary/30 bg-[#0a0810]/95 backdrop-blur-md px-4 py-3 sm:px-6 sm:py-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-wrap items-center justify-center gap-2.5 sm:gap-4"
           >
-            <div className="flex items-center gap-2 border-r border-white/10 pr-4 shrink-0">
+            <div className="flex items-center gap-2 sm:border-r sm:border-white/10 sm:pr-4 shrink-0">
                <span className="text-[10px] font-bold text-white/50 uppercase tracking-widest">Selected</span>
                <span className="h-5 px-2 rounded-full bg-primary text-[#050308] text-[10px] font-bold flex items-center justify-center">{selectedRows.length}</span>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                <button 
                  onClick={bulkAccept}
                  className="flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-[9px] font-bold uppercase tracking-wider text-white transition-all"
@@ -290,7 +290,7 @@ export default function ReturnsPage() {
 
             <button 
               onClick={() => setSelectedRows([])}
-              className="text-white/40 hover:text-white text-[9px] font-bold uppercase tracking-widest ml-2 border-l border-white/10 pl-4"
+              className="text-white/40 hover:text-white text-[9px] font-bold uppercase tracking-widest sm:ml-2 sm:border-l sm:border-white/10 sm:pl-4 px-2 py-1"
             >
                Clear
             </button>
@@ -353,7 +353,7 @@ export default function ReturnsPage() {
         </div>
 
         {/* Filters and Search Bar */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 space-y-6">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-4 sm:p-6 space-y-6">
            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 border-b border-white/[0.05] pb-4">
               <div className="flex border-b border-white/0 gap-6 overflow-x-auto custom-scrollbar">
                  {["All Returns", "Pending", "Under Review", "Approved", "Rejected", "Refunded", "Replacement Sent"].map((tab) => {
@@ -584,7 +584,7 @@ export default function ReturnsPage() {
                  </select>
               </div>
               
-              <div className="relative h-40 w-full px-2 mt-4">
+              <div className="relative h-40 w-full px-2 mt-4 pb-6">
                  <svg viewBox="0 0 300 120" className="w-full h-full overflow-visible">
                     <path
                       d="M0,100 L50,60 L100,90 L150,55 L200,85 L250,30 L300,10"
@@ -603,7 +603,7 @@ export default function ReturnsPage() {
                     <p className="text-white/45">May 16, 2024</p>
                     <p className="font-bold text-primary">Returns: 42</p>
                  </div>
-                 <div className="absolute -bottom-6 inset-x-0 flex justify-between text-[7px] text-white/20 font-bold uppercase">
+                 <div className="absolute bottom-0 inset-x-0 flex justify-between text-[7px] text-white/25 font-bold uppercase">
                     <span>May 1</span>
                     <span>May 8</span>
                     <span>May 15</span>
@@ -622,7 +622,7 @@ export default function ReturnsPage() {
                  </select>
               </div>
 
-              <div className="flex items-center gap-6 flex-1 py-2">
+              <div className="flex flex-col sm:flex-row items-center gap-6 flex-1 py-2">
                  <div className="relative shrink-0 flex items-center justify-center">
                     <svg viewBox="0 0 100 100" className="w-24 h-24 -rotate-90">
                       <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="12" />
@@ -684,11 +684,19 @@ export default function ReturnsPage() {
       {/* Right Detailed Sidebar Drawer (opens on Eye click or Row select) */}
       <AnimatePresence>
         {isSidebarOpen && (
+          <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsSidebarOpen(false)}
+            className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm xl:hidden"
+          />
           <motion.aside
             initial={{ opacity: 0, x: 100 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 100 }}
-            className="w-full xl:w-[350px] rounded-3xl border border-white/[0.05] bg-[#0a0810]/95 backdrop-blur-md p-6 flex flex-col justify-between space-y-6 shrink-0 h-fit"
+            className="fixed inset-y-0 right-0 z-50 w-full max-w-[380px] overflow-y-auto border-l border-white/[0.05] bg-[#0a0810]/98 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between space-y-6 shrink-0 xl:static xl:z-auto xl:h-fit xl:w-[350px] xl:max-w-none xl:rounded-3xl xl:border xl:overflow-visible"
           >
              <div className="space-y-5">
                 <div className="flex items-center justify-between border-b border-white/[0.05] pb-4">
@@ -825,6 +833,7 @@ export default function ReturnsPage() {
                 </button>
              </div>
           </motion.aside>
+          </>
         )}
       </AnimatePresence>
 

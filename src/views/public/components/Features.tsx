@@ -52,7 +52,7 @@ export default function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: feature.delay, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-liquid glass-shine relative flex min-h-[260px] flex-col overflow-hidden rounded-2xl p-8 md:p-10"
+              className="glass-liquid glass-shine relative flex min-h-[220px] flex-col overflow-hidden rounded-2xl p-6 sm:min-h-[260px] sm:p-8 md:p-10"
             >
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_40%_at_50%_100%,rgba(140,72,210,0.1),transparent_64%)]" />
               <div className="mb-8 text-primary">

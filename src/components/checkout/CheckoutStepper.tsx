@@ -51,7 +51,7 @@ export default function CheckoutStepper({ activeStep }: Props) {
                 {idx + 1}
               </motion.div>
               <span
-                className={`text-[8px] md:text-[9px] uppercase tracking-[0.32em] font-bold max-w-[8rem] leading-relaxed ${
+                className={`text-[8px] md:text-[9px] uppercase tracking-[0.18em] sm:tracking-[0.32em] font-bold max-w-[8rem] leading-relaxed ${
                   active
                     ? "text-primary"
                     : complete

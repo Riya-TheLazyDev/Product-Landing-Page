@@ -9,16 +9,16 @@ export default function SavedAddressesPage() {
 
   return (
     <AuthGate role="user">
-    <main className="cinematic-page cinematic-section cinematic-section--c min-h-screen pb-20 pt-28">
+    <main className="cinematic-page cinematic-section cinematic-section--c min-h-screen pb-16 pt-24 sm:pb-20 sm:pt-28">
       <div className="environment-scene environment-scene--waterfall" />
       <div className="container-page relative z-10">
         <p className="subtitle-luxury mb-5">Private Delivery</p>
-        <h1 className="title-luxury mb-12 text-5xl text-white md:text-7xl">
+        <h1 className="title-luxury mb-8 sm:mb-12 text-3xl sm:text-5xl text-white md:text-7xl">
           Saved Addresses
         </h1>
 
         {addresses.length === 0 ? (
-          <div className="glass-liquid max-w-2xl rounded-3xl p-10 text-center">
+          <div className="glass-liquid max-w-2xl rounded-3xl p-6 sm:p-10 text-center">
             <MapPin className="mx-auto mb-6 text-primary" size={28} strokeWidth={1} />
             <h2 className="mb-4 font-serif text-3xl text-white">
               No saved addresses
@@ -30,7 +30,7 @@ export default function SavedAddressesPage() {
         ) : (
           <div className="grid gap-6 md:grid-cols-2">
             {addresses.map((address) => (
-              <article key={address.id} className="glass-liquid rounded-3xl p-7">
+              <article key={address.id} className="glass-liquid rounded-3xl p-5 sm:p-7 break-words">
                 <p className="subtitle-luxury mb-4">
                   {address.isDefault ? "Default Address" : "Maison Address"}
                 </p>

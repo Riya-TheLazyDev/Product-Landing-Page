@@ -108,7 +108,7 @@ export default function SettingsPage() {
             initial={{ opacity: 0, y: -20, x: "-50%" }}
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: -20, x: "-50%" }}
-            className="fixed top-24 left-1/2 z-50 rounded-xl border border-primary/30 bg-[#0a0810]/95 backdrop-blur-md px-6 py-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex items-center gap-3"
+            className="fixed top-20 sm:top-24 left-1/2 z-50 w-[calc(100%-2rem)] sm:w-auto max-w-md rounded-xl border border-primary/30 bg-[#0a0810]/95 backdrop-blur-md px-5 sm:px-6 py-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex items-center justify-center gap-3 text-center"
           >
             <div className="h-2 w-2 rounded-full bg-primary animate-pulse" />
             <span className="text-[10px] uppercase tracking-widest text-primary font-bold">Configuration Updated Successfully</span>
@@ -144,7 +144,7 @@ export default function SettingsPage() {
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         
         {/* Panel 1: Admin Profile */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 flex flex-col justify-between space-y-6">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
              <div className="flex items-center gap-3">
                 <div className="h-8 w-8 rounded-lg bg-white/[0.03] flex items-center justify-center text-primary/70">
@@ -223,7 +223,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Panel 2: Store Settings */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 flex flex-col justify-between space-y-6">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
              <div className="flex items-center gap-3">
                 <div className="h-8 w-8 rounded-lg bg-white/[0.03] flex items-center justify-center text-primary/70">
@@ -282,7 +282,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Panel 3: Branding Settings */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 flex flex-col justify-between space-y-6">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
              <div className="flex items-center gap-3">
                 <div className="h-8 w-8 rounded-lg bg-white/[0.03] flex items-center justify-center text-primary/70">
@@ -357,7 +357,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Panel 4: Shipping Settings */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 flex flex-col justify-between space-y-6">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
              <div className="flex items-center gap-3">
                 <div className="h-8 w-8 rounded-lg bg-white/[0.03] flex items-center justify-center text-primary/70">
@@ -449,7 +449,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Panel 5: Payment Settings */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 flex flex-col justify-between space-y-6">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
              <div className="flex items-center gap-3">
                 <div className="h-8 w-8 rounded-lg bg-white/[0.03] flex items-center justify-center text-primary/70">
@@ -548,7 +548,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Panel 6: Notification Settings */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 flex flex-col justify-between space-y-6">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
              <div className="flex items-center gap-3">
                 <div className="h-8 w-8 rounded-lg bg-white/[0.03] flex items-center justify-center text-primary/70">
@@ -595,7 +595,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Panel 7: Security Settings */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 flex flex-col justify-between space-y-6">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
              <div className="flex items-center gap-3">
                 <div className="h-8 w-8 rounded-lg bg-white/[0.03] flex items-center justify-center text-primary/70">
@@ -640,7 +640,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Panel 8: System Preferences */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 flex flex-col justify-between space-y-6">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
              <div className="flex items-center gap-3">
                 <div className="h-8 w-8 rounded-lg bg-white/[0.03] flex items-center justify-center text-primary/70">
@@ -653,7 +653,7 @@ export default function SettingsPage() {
              </div>
 
              <div className="space-y-3">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                    <div className="space-y-1">
                       <label className="text-[8px] uppercase tracking-widest text-white/35 font-bold">Language</label>
                       <select 
@@ -680,7 +680,7 @@ export default function SettingsPage() {
                    </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                    <div className="space-y-1">
                       <label className="text-[8px] uppercase tracking-widest text-white/35 font-bold">Date Format</label>
                       <select 
@@ -729,7 +729,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Panel 9: Activity Log */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 flex flex-col justify-between space-y-6">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-5 sm:p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
              <div className="flex items-center gap-3">
                 <div className="h-8 w-8 rounded-lg bg-white/[0.03] flex items-center justify-center text-primary/70">

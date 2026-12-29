@@ -60,11 +60,11 @@ export default function PerfumePDP() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Hero Section - 3 Column Layout */}
-      <section className="container mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <section className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
           {/* LEFT: Image Gallery */}
-          <div className="lg:col-span-3 space-y-4">
-            <div className="relative">
+          <div className="lg:col-span-3 space-y-4 order-2 lg:order-1">
+            <div className="relative grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-1 lg:gap-4">
               {productImages.map((image, index) => (
                 <motion.button
                   key={index}
@@ -88,8 +88,8 @@ export default function PerfumePDP() {
           </div>
 
           {/* CENTER: Main Product Showcase */}
-          <div className="lg:col-span-6">
-            <div className="relative">
+          <div className="lg:col-span-6 order-1 lg:order-2">
+            <div className="relative overflow-hidden rounded-3xl">
               {/* Cinematic Background */}
               <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary to-black rounded-3xl overflow-hidden">
                 <div className="absolute inset-0 opacity-30">
@@ -100,7 +100,7 @@ export default function PerfumePDP() {
 
               {/* Product Image */}
               <motion.div
-                className="relative h-[600px] flex items-center justify-center rounded-3xl"
+                className="relative h-[340px] sm:h-[480px] lg:h-[600px] flex items-center justify-center rounded-3xl overflow-hidden"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
@@ -117,8 +117,8 @@ export default function PerfumePDP() {
                   }}
                   className="relative z-10"
                 >
-                  <div className="w-64 h-96 bg-gradient-to-br from-primary/20 to-accent/20 rounded-full blur-3xl absolute -inset-20" />
-                  <div className="relative w-80 h-96">
+                  <div className="w-48 h-64 sm:w-64 sm:h-96 bg-gradient-to-br from-primary/20 to-accent/20 rounded-full blur-3xl absolute -inset-10 sm:-inset-20 pointer-events-none" />
+                  <div className="relative w-56 h-72 sm:w-72 sm:h-80 lg:w-80 lg:h-96">
                     <img
                       src="/assets/product.jpeg"
                       alt="Noir Éternel Perfume"
@@ -129,22 +129,22 @@ export default function PerfumePDP() {
 
                 {/* Ambient Glow */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+                  <div className="w-64 h-64 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl" />
                 </div>
               </motion.div>
             </div>
           </div>
 
           {/* RIGHT: Product Information */}
-          <div className="lg:col-span-3 space-y-6">
+          <div className="lg:col-span-3 order-3 space-y-6">
             {/* Reviews Card */}
             <motion.div
-              className="glass-card rounded-2xl p-6"
+              className="glass-card rounded-2xl p-5 sm:p-6"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div className="flex items-center space-x-2">
                   <div className="flex">
                     {[...Array(5)].map((_, i) => (
@@ -164,7 +164,7 @@ export default function PerfumePDP() {
                     key={index}
                     className="border-b border-border pb-3 last:border-0"
                   >
-                    <div className="flex items-center justify-between mb-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                       <div className="flex items-center space-x-2">
                         <span className="font-medium text-foreground">
                           {review.name}
@@ -233,7 +233,7 @@ export default function PerfumePDP() {
                 <label className="text-sm font-medium text-muted-foreground">
                   Size
                 </label>
-                <div className="flex space-x-2">
+                <div className="flex flex-wrap gap-2">
                   {sizes.map((size) => (
                     <button
                       key={size}
@@ -305,7 +305,7 @@ export default function PerfumePDP() {
       </section>
 
       {/* Inspiration Section */}
-      <section className="container mx-auto px-6 py-16">
+      <section className="container mx-auto px-4 sm:px-6 py-10 sm:py-16">
         <motion.div
           className="relative rounded-3xl overflow-hidden"
           initial={{ opacity: 0, y: 40 }}
@@ -318,18 +318,18 @@ export default function PerfumePDP() {
             <div className="absolute inset-0 bg-black/40" />
           </div>
 
-          <div className="relative z-10 px-12 py-20 text-center">
+          <div className="relative z-10 px-6 py-12 sm:px-12 sm:py-20 text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              <Sparkles className="w-12 h-12 text-primary mx-auto mb-6" />
-              <h2 className="text-4xl font-serif text-foreground mb-6">
+              <Sparkles className="w-10 h-10 sm:w-12 sm:h-12 text-primary mx-auto mb-6" />
+              <h2 className="text-2xl sm:text-4xl font-serif text-foreground mb-6">
                 Not just a fragrance, it's a statement.
               </h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                 Crafted for those who understand that true luxury lies in the
                 details. Noir Éternel embodies the perfect balance between
                 tradition and innovation, creating an unforgettable signature
@@ -341,9 +341,9 @@ export default function PerfumePDP() {
       </section>
 
       {/* Luxury Details Card */}
-      <section className="container mx-auto px-6 py-16">
+      <section className="container mx-auto px-4 sm:px-6 py-10 sm:py-16">
         <motion.div
-          className="glass-card rounded-3xl p-8"
+          className="glass-card rounded-3xl p-5 sm:p-8"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -353,7 +353,7 @@ export default function PerfumePDP() {
             Fragrance Profile
           </h3>
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
             {[
               { icon: Droplets, label: "Longevity", value: "8-10 Hours" },
               { icon: Wind, label: "Intensity", value: "Strong" },
@@ -383,7 +383,7 @@ export default function PerfumePDP() {
       </section>
 
       {/* Related Products */}
-      <section className="container mx-auto px-6 py-16">
+      <section className="container mx-auto px-4 sm:px-6 py-10 sm:py-16">
         <motion.h2
           className="text-3xl font-serif text-foreground mb-12 text-center"
           initial={{ opacity: 0, y: 20 }}
@@ -416,7 +416,7 @@ export default function PerfumePDP() {
                   <p className="text-primary font-semibold mb-4">
                     {product.price}
                   </p>
-                  <button className="w-full py-2 bg-gradient-to-r from-primary to-accent text-foreground font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <button className="w-full py-2.5 bg-gradient-to-r from-primary to-accent text-foreground font-medium rounded-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
                     Discover
                   </button>
                 </div>

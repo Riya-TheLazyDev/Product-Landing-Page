@@ -30,9 +30,9 @@ export default function CartLineRow({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, x: -12 }}
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative grid grid-cols-1 gap-6 border-b border-white/[0.05] py-8 last:border-b-0 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.5fr)_minmax(0,0.55fr)_minmax(0,0.5fr)_auto] md:items-center md:gap-4"
+      className="group relative grid grid-cols-1 gap-4 border-b border-white/[0.05] py-6 last:border-b-0 sm:py-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.5fr)_minmax(0,0.55fr)_minmax(0,0.5fr)_auto] md:items-center md:gap-4"
     >
-      <div className="flex gap-5 min-w-0">
+      <div className="flex gap-4 sm:gap-5 min-w-0 pr-8 md:pr-0">
         <Link
           href={`/products/${line.productId}`}
           className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl border border-white/[0.06] bg-[#0a0a12]"
@@ -56,7 +56,10 @@ export default function CartLineRow({
           <p className="text-[10px] uppercase tracking-[0.35em] text-primary/90 font-semibold">
             {line.perfumeType}
           </p>
-          <p className="text-xs text-white/40 tracking-wide">{line.size}</p>
+          <p className="text-xs text-white/40 tracking-wide">
+            {line.size}
+            <span className="ml-2 text-primary/90 md:hidden">· ${line.price.toFixed(2)}</span>
+          </p>
           <button
             type="button"
             onClick={onWishlist}
@@ -111,7 +114,7 @@ export default function CartLineRow({
         </p>
       </div>
 
-      <div className="flex justify-end md:justify-center">
+      <div className="absolute right-0 top-5 md:static flex justify-end md:justify-center">
         <button
           type="button"
           onClick={onRemove}
@@ -122,10 +125,7 @@ export default function CartLineRow({
         </button>
       </div>
 
-      <div className="md:hidden text-sm text-white/50">
-        <span className="text-white/30">Unit </span>
-        <span className="text-primary">${line.price.toFixed(2)}</span>
-      </div>
+
     </motion.article>
   );
 }

@@ -154,7 +154,7 @@ function LoginPageInner() {
                   key={item}
                   type="button"
                   onClick={() => switchMode(item)}
-                    className={`flex-1 rounded-full px-4 py-3 text-[9px] font-bold uppercase tracking-[0.32em] transition-all duration-700 ${
+                    className={`flex-1 rounded-full px-2.5 sm:px-4 py-3 text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.2em] sm:tracking-[0.32em] transition-all duration-700 ${
                     mode === item
                       ? "border border-primary/25 bg-primary/12 text-primary shadow-[0_18px_50px_-30px_rgba(214,195,165,0.32)]"
                       : "text-white/42 hover:text-primary"
@@ -174,7 +174,7 @@ function LoginPageInner() {
                 transition={{ duration: 0.4 }}
               >
                 <p className="subtitle-luxury mb-4">{copy.eyebrow}</p>
-                <h2 className="title-luxury mb-5 text-4xl text-white md:text-5xl">
+                <h2 className="title-luxury mb-5 text-3xl sm:text-4xl text-white md:text-5xl">
                   {copy.title}
                 </h2>
                 <p className="mb-9 text-sm leading-relaxed text-white/56">
@@ -266,7 +266,7 @@ function LoginPageInner() {
                   <button
                     type="submit"
                     disabled={busy}
-                    className="btn-luxury w-full disabled:opacity-55"
+                    className="btn-luxury w-full !px-6 disabled:opacity-55"
                   >
                     {busy
                       ? "Opening..."

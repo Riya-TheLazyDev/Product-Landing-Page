@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -23,18 +24,33 @@ const FILTER_SECTIONS = [
 ];
 
 export default function ShopSidebar({ filters, setFilters }: any) {
-  return (
-    <div className="glass-clear glass-clear--card relative flex flex-col gap-10 overflow-hidden p-5 md:p-6">
-      {/* Search/Filter Header */}
-      <div className="glass-card relative flex cursor-pointer items-center justify-between border-white/5 p-4 group">
-        <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-white group-hover:text-primary transition-colors">Filters</span>
-        <div className="flex gap-1">
-          <div className="w-3 h-[1px] bg-white/20" />
-          <div className="w-1 h-[1px] bg-white/20" />
-        </div>
-      </div>
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-      <div className="flex flex-col gap-12">
+  return (
+    <div className="glass-clear glass-clear--card relative flex flex-col gap-6 overflow-hidden p-4 sm:p-5 md:p-6 lg:gap-10">
+      {/* Search/Filter Header */}
+      <button
+        type="button"
+        onClick={() => setMobileOpen((v) => !v)}
+        aria-expanded={mobileOpen}
+        className="glass-card relative flex w-full cursor-pointer items-center justify-between border-white/5 p-3.5 group sm:p-4 lg:cursor-default"
+      >
+        <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-white group-hover:text-primary transition-colors">
+          Filters
+        </span>
+        <div className="flex items-center gap-2">
+          <ChevronDown
+            size={14}
+            className={`text-white/50 transition-transform duration-300 lg:hidden ${mobileOpen ? "rotate-180 text-primary" : ""}`}
+          />
+          <div className="hidden gap-1 lg:flex">
+            <div className="w-3 h-[1px] bg-white/20" />
+            <div className="w-1 h-[1px] bg-white/20" />
+          </div>
+        </div>
+      </button>
+
+      <div className={`${mobileOpen ? "flex" : "hidden"} flex-col gap-8 lg:flex lg:gap-12`}>
         {FILTER_SECTIONS.map((section) => (
           <div key={section.title} className="flex flex-col gap-6">
             <h3 className="text-[10px] uppercase tracking-[0.4em] font-bold text-white/40 flex items-center justify-between group cursor-pointer">

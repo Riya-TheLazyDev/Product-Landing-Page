@@ -144,7 +144,7 @@ export default function InventoryPage() {
               Real-time overview of your inventory and stock status
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button className="flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white/70 transition-all hover:bg-white/[0.05]">
               <Download size={14} className="text-primary/60" />
               Export
@@ -157,7 +157,7 @@ export default function InventoryPage() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid gap-4 grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
           {ANALYTICS_CARDS.map((card, i) => (
             <motion.div
               key={card.label}
@@ -191,9 +191,9 @@ export default function InventoryPage() {
         </div>
 
         {/* Filters & Actions */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6">
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row items-center gap-4 flex-1 w-full max-w-4xl">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-4 sm:p-6">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-6">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 flex-1 w-full max-w-4xl">
               <div className="relative flex-1 w-full">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" size={16} />
                 <input
@@ -324,7 +324,7 @@ export default function InventoryPage() {
           {/* Pagination */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/[0.05] pt-8">
             <p className="text-[10px] text-white/20 uppercase tracking-widest font-bold">Showing 1 to 10 of 120 products</p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
                <button className="p-2 rounded-lg border border-white/[0.05] text-white/20 hover:text-white transition-all">
                   <ChevronLeft size={16} />
                </button>
@@ -426,8 +426,8 @@ export default function InventoryPage() {
              </div>
           </div>
 
-          <div className="relative h-28 w-full mt-4">
-            <div className="absolute inset-0 flex flex-col justify-between opacity-5">
+          <div className="relative h-36 w-full mt-4 pl-7 pb-6">
+            <div className="absolute inset-y-0 left-7 right-0 bottom-6 flex flex-col justify-between opacity-5">
               {[1, 2, 3, 4, 5].map(i => <div key={i} className="h-[1px] w-full bg-white" />)}
             </div>
             <svg viewBox="0 0 400 120" className="w-full h-full overflow-visible">
@@ -453,14 +453,14 @@ export default function InventoryPage() {
               />
               <circle cx="400" cy="10" r="3" fill="rgba(214, 195, 165, 1)" />
             </svg>
-            <div className="absolute -left-6 inset-y-0 flex flex-col justify-between text-[7px] text-white/20 font-bold text-right pr-2">
+            <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[7px] text-white/25 font-bold text-right w-6 pr-1">
                <span>10K</span>
                <span>7.5K</span>
                <span>5K</span>
                <span>2.5K</span>
                <span>0</span>
             </div>
-            <div className="absolute -bottom-6 inset-x-0 flex justify-between text-[7px] text-white/20 font-bold uppercase pl-2">
+            <div className="absolute bottom-0 left-7 right-0 flex justify-between text-[7px] text-white/25 font-bold uppercase pl-1">
                <span>May 1</span>
                <span>May 8</span>
                <span>May 15</span>
@@ -474,7 +474,7 @@ export default function InventoryPage() {
         <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6">
           <h3 className="text-sm font-serif text-white tracking-wide mb-6">Stock by Category</h3>
           
-          <div className="flex items-center gap-6">
+          <div className="flex flex-col sm:flex-row items-center gap-6">
             <div className="relative flex justify-center shrink-0">
               <svg viewBox="0 0 100 100" className="w-24 h-24 -rotate-90">
                 <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="12" />
@@ -584,7 +584,7 @@ export default function InventoryPage() {
                 </button>
               </div>
               
-              <div className="p-6 space-y-6">
+              <div className="p-5 sm:p-6 space-y-6 max-h-[70dvh] overflow-y-auto custom-scrollbar">
                  {/* Current Status Box */}
                  <div className="flex items-center justify-between p-4 rounded-xl border border-white/[0.05] bg-white/[0.02]">
                     <div className="text-center flex-1 border-r border-white/[0.05]">
@@ -602,7 +602,7 @@ export default function InventoryPage() {
                  </div>
 
                  {/* Adjustments */}
-                 <div className="grid grid-cols-2 gap-4">
+                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                        <label className="text-[10px] uppercase tracking-widest text-white/40 font-bold flex items-center gap-2">
                           <div className="h-2 w-2 rounded-full bg-emerald-500" />

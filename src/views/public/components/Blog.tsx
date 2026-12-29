@@ -64,7 +64,7 @@ export default function BlogSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5 }}
-          className="mt-24 flex justify-center"
+          className="mt-14 flex justify-center sm:mt-20 md:mt-24"
         >
           <Link href="/blogs" className="text-[10px] uppercase tracking-[0.4em] font-bold text-white hover:text-primary transition-all py-3 border-b border-white/5 hover:border-primary/40">
             Read All Chronicles

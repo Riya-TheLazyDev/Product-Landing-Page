@@ -31,7 +31,7 @@ export default function CartPageView() {
     <motion.div className="cinematic-page cinematic-section cinematic-section--a min-h-screen pb-16 pt-6 sm:pb-24 sm:pt-8">
 
       <div className="container-page">
-        <header className="mb-16 md:mb-20 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <header className="mb-10 sm:mb-16 md:mb-20 flex flex-col gap-8 sm:gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="subtitle-luxury mb-5">Elevāra · Maison</p>
             <h1 className="title-luxury text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white mb-6">
@@ -42,7 +42,7 @@ export default function CartPageView() {
               hand-vetted for your private collection.
             </p>
           </div>
-          <div className="relative w-full max-w-md aspect-[4/3] overflow-hidden rounded-[2rem] border border-white/[0.06] glass-card shadow-[0_40px_120px_-50px_rgba(0,0,0,0.85)]">
+          <div className="relative w-full max-w-md aspect-[16/9] sm:aspect-[4/3] overflow-hidden rounded-[2rem] border border-white/[0.06] glass-card shadow-[0_40px_120px_-50px_rgba(0,0,0,0.85)]">
             <Image
               src="/assets/product.jpeg"
               alt=""
@@ -68,7 +68,7 @@ export default function CartPageView() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto max-w-lg rounded-[2rem] border border-white/[0.06] bg-[rgba(8,10,18,0.6)] px-10 py-16 text-center backdrop-blur-2xl"
+            className="mx-auto max-w-lg rounded-[2rem] border border-white/[0.06] bg-[rgba(8,10,18,0.6)] px-6 py-12 sm:px-10 sm:py-16 text-center backdrop-blur-2xl"
           >
             <p className="subtitle-luxury mb-4">Your cart awaits</p>
             <h2 className="font-serif text-3xl text-white mb-6 tracking-wide">
@@ -184,7 +184,7 @@ export default function CartPageView() {
                 delay: 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="relative h-fit overflow-hidden rounded-[2rem] border border-white/[0.07] bg-[rgba(6,8,16,0.65)] p-8 md:p-10 shadow-[0_36px_100px_-48px_rgba(0,0,0,0.88)] backdrop-blur-2xl lg:sticky lg:top-28"
+              className="relative h-fit overflow-hidden rounded-[2rem] border border-white/[0.07] bg-[rgba(6,8,16,0.65)] p-6 sm:p-8 md:p-10 shadow-[0_36px_100px_-48px_rgba(0,0,0,0.88)] backdrop-blur-2xl lg:sticky lg:top-28"
             >
               <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-primary/[0.05] to-transparent" />
               <div className="relative">
@@ -253,7 +253,7 @@ export default function CartPageView() {
 
                 <Link
                   href="/checkout"
-                  className="group relative mb-4 flex w-full items-center justify-center overflow-hidden rounded-none border border-primary/40 bg-gradient-to-r from-primary via-[#e8dcc8] to-primary py-5 text-[10px] font-bold uppercase tracking-[0.35em] text-[#0a0a0c] shadow-[0_20px_60px_-28px_rgba(214,195,165,0.55)] transition-all duration-700 hover:tracking-[0.42em] active:scale-[0.99]"
+                  className="group relative mb-4 flex w-full items-center justify-center overflow-hidden rounded-none border border-primary/40 bg-gradient-to-r from-primary via-[#e8dcc8] to-primary px-4 py-4 sm:py-5 text-[10px] font-bold uppercase tracking-[0.24em] sm:tracking-[0.35em] text-[#0a0a0c] shadow-[0_20px_60px_-28px_rgba(214,195,165,0.55)] transition-all duration-700 sm:hover:tracking-[0.42em] active:scale-[0.99]"
                 >
                   <span className="relative z-10 inline-flex items-center justify-center gap-3">
                     <Lock size={14} strokeWidth={1.5} />

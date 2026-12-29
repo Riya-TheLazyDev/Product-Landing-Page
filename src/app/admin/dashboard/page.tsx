@@ -118,8 +118,8 @@ export default function AdminDashboard() {
             Here's what's happening with your store today.
           </p>
         </div>
-        <div className="flex items-center gap-3 bg-white/[0.03] border border-white/[0.05] rounded-xl px-4 py-2.5">
-          <p className="text-[10px] font-bold text-white/60 tracking-[0.1em]">May 20, 2025 - May 26, 2025</p>
+        <div className="flex items-center gap-3 self-start sm:self-auto bg-white/[0.03] border border-white/[0.05] rounded-xl px-4 py-2.5 max-w-full">
+          <p className="text-[10px] font-bold text-white/60 tracking-[0.06em] sm:tracking-[0.1em] truncate">May 20, 2025 - May 26, 2025</p>
           <div className="h-4 w-[1px] bg-white/10 mx-1" />
           <Package size={14} className="text-primary/60" />
         </div>
@@ -154,7 +154,7 @@ export default function AdminDashboard() {
             <p className="text-[10px] uppercase tracking-[0.2em] text-white/30 font-bold mb-1">
               {stat.label}
             </p>
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-2">
               <h3 className="text-2xl font-bold text-white tracking-tight">
                 {display.value}
               </h3>
@@ -192,9 +192,9 @@ export default function AdminDashboard() {
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.4 }}
-          className="lg:col-span-8 rounded-3xl bg-white/[0.02] border border-white/[0.05] p-8"
+          className="lg:col-span-8 rounded-3xl bg-white/[0.02] border border-white/[0.05] p-5 sm:p-8"
         >
-          <div className="flex items-center justify-between mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-10">
             <div>
               <h3 className="text-lg font-serif text-white tracking-wide">Sales Overview</h3>
               <p className="text-[10px] text-white/20 uppercase tracking-[0.2em] mt-1">Growth analysis over time</p>
@@ -205,7 +205,7 @@ export default function AdminDashboard() {
             </select>
           </div>
 
-          <div className="relative h-[300px] w-full mt-4">
+          <div className="relative h-[200px] sm:h-[260px] md:h-[300px] w-full mt-4 pb-6">
             {/* Grid Lines */}
             <div className="absolute inset-0 flex flex-col justify-between opacity-5">
               {[1, 2, 3, 4, 5].map(i => <div key={i} className="h-[1px] w-full bg-white" />)}
@@ -253,7 +253,7 @@ export default function AdminDashboard() {
             </svg>
 
             {/* X-Axis Labels */}
-            <div className="absolute bottom-[-30px] w-full flex justify-between px-2 text-[10px] text-white/20 font-bold uppercase tracking-widest">
+            <div className="absolute bottom-0 inset-x-0 flex justify-between px-1 sm:px-2 text-[8px] sm:text-[10px] text-white/25 font-bold uppercase tracking-normal sm:tracking-widest">
               <span>May 20</span>
               <span>May 21</span>
               <span>May 22</span>
@@ -316,17 +316,17 @@ export default function AdminDashboard() {
           </div>
           <div className="space-y-5">
             {(topProducts.length ? topProducts : [{ name: "—", category: "—", price: "—", sales: 0, image: "/assets/product.jpeg" }]).map((p, i) => (
-              <div key={p.name} className="flex items-center justify-between group">
-                <div className="flex items-center gap-4">
-                  <div className="h-12 w-10 rounded-lg bg-black/40 overflow-hidden border border-white/[0.05]">
+              <div key={p.name} className="flex items-center justify-between gap-3 group">
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                  <div className="h-12 w-10 shrink-0 rounded-lg bg-black/40 overflow-hidden border border-white/[0.05]">
                     <img src={p.image} className="w-full h-full object-cover opacity-60" />
                   </div>
-                  <div>
-                    <p className="text-[11px] font-bold text-white tracking-wide">{i + 1}. {p.name}</p>
-                    <p className="text-[9px] text-white/30 font-medium mt-0.5">{p.category}</p>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold text-white tracking-wide truncate">{i + 1}. {p.name}</p>
+                    <p className="text-[9px] text-white/30 font-medium mt-0.5 truncate">{p.category}</p>
                   </div>
                 </div>
-                <div className="text-right flex items-center gap-6">
+                <div className="text-right flex items-center gap-2 sm:gap-4 shrink-0">
                    <p className="text-[11px] font-bold text-white">{p.price}</p>
                    <div className="flex items-center gap-2 bg-white/[0.03] px-2 py-1 rounded-lg border border-white/[0.05]">
                       <ShoppingBag size={10} className="text-primary/60" />
@@ -346,17 +346,17 @@ export default function AdminDashboard() {
           </div>
           <div className="space-y-5">
             {(lowStock.length ? lowStock : [{ name: "—", type: "—", left: 0, image: "/assets/product.jpeg" }]).map((p) => (
-              <div key={p.name} className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="h-12 w-10 rounded-lg bg-black/40 overflow-hidden border border-white/[0.05]">
+              <div key={p.name} className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                  <div className="h-12 w-10 shrink-0 rounded-lg bg-black/40 overflow-hidden border border-white/[0.05]">
                     <img src={p.image} className="w-full h-full object-cover opacity-60" />
                   </div>
-                  <div>
-                    <p className="text-[11px] font-bold text-white tracking-wide">{p.name}</p>
-                    <p className="text-[9px] text-white/30 font-medium mt-0.5">{p.type}</p>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold text-white tracking-wide truncate">{p.name}</p>
+                    <p className="text-[9px] text-white/30 font-medium mt-0.5 truncate">{p.type}</p>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="text-right shrink-0">
                   <p className="text-[11px] font-bold text-rose-500">{p.left} left</p>
                 </div>
               </div>

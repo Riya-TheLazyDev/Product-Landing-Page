@@ -43,9 +43,9 @@ export default function AboutPage() {
         description="Born from darkness. Distilled in light. A study in the silent power of true luxury."
       />
 
-      <section className="cinematic-section cinematic-section--c relative py-24 md:py-32">
-        <div className="container-page mx-auto max-w-5xl px-6 lg:px-12">
-          <div className="grid items-center gap-16 md:grid-cols-2 md:gap-20">
+      <section className="cinematic-section cinematic-section--c relative py-16 sm:py-24 md:py-32">
+        <div className="container-page mx-auto max-w-5xl">
+          <div className="grid items-center gap-10 sm:gap-16 md:grid-cols-2 md:gap-20">
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -108,7 +108,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative flex h-[70vh] min-h-[420px] items-center justify-center overflow-hidden">
+      <section className="relative flex min-h-[340px] items-center justify-center overflow-hidden py-16 sm:h-[70vh] sm:min-h-[420px] sm:py-0">
         <motion.div style={{ y: bannerY }} className="absolute inset-0 z-0">
           <Image
             src="/assets/hero-brand.png"
@@ -153,9 +153,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="cinematic-section cinematic-section--b py-24 md:py-32">
-        <div className="container-page mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="mb-20 text-center md:mb-24">
+      <section className="cinematic-section cinematic-section--b py-16 sm:py-24 md:py-32">
+        <div className="container-page mx-auto max-w-7xl">
+          <div className="mb-12 text-center sm:mb-20 md:mb-24">
             <span className="subtitle-luxury mb-4 block">The Process</span>
             <h2 className="heading-section">
               From Soil to <span className="text-accent-gold">Soul</span>
@@ -183,7 +183,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: idx * 0.15 }}
-                className="glass-clear glass-clear--card p-10"
+                className="glass-clear glass-clear--card p-6 sm:p-10"
               >
                 <h3 className="mb-6 font-serif text-xl text-primary">{step.title}</h3>
                 <p className="font-light leading-relaxed tracking-wide text-white/58">

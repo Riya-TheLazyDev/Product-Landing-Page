@@ -294,7 +294,7 @@ export default function BlogsPage() {
               Create, manage and organize your blog posts
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button className="flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white/70 transition-all hover:bg-white/[0.05]">
               <Download size={14} className="text-primary/60" />
               Export
@@ -344,9 +344,9 @@ export default function BlogsPage() {
         </div>
 
         {/* Filters & Actions */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6">
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row items-center gap-4 flex-1 w-full max-w-4xl">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-4 sm:p-6">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-6">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 flex-1 w-full max-w-4xl">
               <div className="relative flex-1 w-full">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" size={16} />
                 <input
@@ -488,7 +488,7 @@ export default function BlogsPage() {
           {/* Pagination */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/[0.05] pt-8">
             <p className="text-[10px] text-white/20 uppercase tracking-widest font-bold">Showing 1 to {Math.min(10, blogs.length)} of {blogs.length} blogs</p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
                <button className="p-2 rounded-lg border border-white/[0.05] text-white/20 hover:text-white transition-all">
                   <ChevronLeft size={16} />
                </button>
@@ -523,8 +523,8 @@ export default function BlogsPage() {
             </select>
           </div>
           
-          <div className="relative h-32 w-full mt-4">
-            <div className="absolute inset-0 flex flex-col justify-between opacity-5">
+          <div className="relative h-40 w-full mt-4 pl-7 pb-6">
+            <div className="absolute inset-y-0 left-7 right-0 bottom-6 flex flex-col justify-between opacity-5">
               {[1, 2, 3, 4, 5].map(i => <div key={i} className="h-[1px] w-full bg-white" />)}
             </div>
             <svg viewBox="0 0 400 150" className="w-full h-full overflow-visible">
@@ -552,14 +552,14 @@ export default function BlogsPage() {
               <rect x="360" y="-15" width="40" height="18" rx="4" fill="rgba(214, 195, 165, 0.1)" stroke="rgba(214, 195, 165, 0.3)" />
               <text x="380" y="-3" fill="rgba(214, 195, 165, 1)" fontSize="9" fontWeight="bold" textAnchor="middle">28.6K</text>
             </svg>
-            <div className="absolute -left-6 inset-y-0 flex flex-col justify-between text-[8px] text-white/20 font-bold text-right pr-2">
+            <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[8px] text-white/25 font-bold text-right w-6 pr-1">
                <span>40K</span>
                <span>30K</span>
                <span>20K</span>
                <span>10K</span>
                <span>10</span>
             </div>
-            <div className="absolute -bottom-6 inset-x-0 flex justify-between text-[8px] text-white/20 font-bold uppercase pl-2">
+            <div className="absolute bottom-0 left-7 right-0 flex justify-between text-[8px] text-white/25 font-bold uppercase pl-1">
                <span>May 1</span>
                <span>May 8</span>
                <span>May 15</span>
@@ -621,7 +621,7 @@ export default function BlogsPage() {
         <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6">
           <h3 className="text-sm font-serif text-white tracking-wide mb-6">Content Overview</h3>
           
-          <div className="flex items-center gap-6">
+          <div className="flex flex-col sm:flex-row items-center gap-6">
             <div className="relative flex justify-center shrink-0">
               <svg viewBox="0 0 100 100" className="w-24 h-24 -rotate-90">
                 <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="12" />
@@ -691,9 +691,9 @@ export default function BlogsPage() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ duration: 0.2 }}
-              className="bg-[#050308] border border-white/[0.05] rounded-3xl w-full max-w-5xl h-[90vh] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.8)] relative overflow-hidden"
+              className="bg-[#050308] border border-white/[0.05] rounded-3xl w-full max-w-5xl h-[90dvh] flex flex-col shadow-[0_0_80px_rgba(0,0,0,0.8)] relative overflow-hidden"
             >
-              <div className="flex items-center justify-between border-b border-white/[0.05] px-8 py-5 shrink-0 bg-[#0a0810]">
+              <div className="flex items-center justify-between border-b border-white/[0.05] px-5 sm:px-8 py-4 sm:py-5 shrink-0 bg-[#0a0810]">
                 <h2 className="text-lg font-serif text-white tracking-wide">
                   {editingBlog ? "Edit Blog Post" : "Create New Blog Post"}
                 </h2>
@@ -705,7 +705,7 @@ export default function BlogsPage() {
                 </button>
               </div>
               
-              <div className="flex-1 overflow-y-auto p-8 custom-scrollbar grid lg:grid-cols-[1fr_300px] gap-8">
+              <div className="flex-1 overflow-y-auto p-5 sm:p-8 custom-scrollbar grid lg:grid-cols-[1fr_300px] gap-6 sm:gap-8">
                 {/* Main Editor Column */}
                 <div className="space-y-6">
                   <div className="space-y-2">
@@ -750,7 +750,7 @@ export default function BlogsPage() {
                       <textarea 
                         value={formData.content}
                         onChange={(e) => setFormData({...formData, content: e.target.value})}
-                        className="w-full h-[400px] bg-transparent p-6 text-[12px] leading-relaxed text-white/80 placeholder:text-white/20 focus:outline-none resize-none"
+                        className="w-full h-[220px] sm:h-[320px] lg:h-[400px] bg-transparent p-4 sm:p-6 text-[12px] leading-relaxed text-white/80 placeholder:text-white/20 focus:outline-none resize-none"
                         placeholder="Start writing your masterpiece..."
                       />
                     </div>

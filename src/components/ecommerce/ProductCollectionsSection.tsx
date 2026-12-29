@@ -121,7 +121,7 @@ export default function ProductCollectionsSection({
           transition={{ delay: 0.2, duration: 0.9 }}
           className="mt-12 flex justify-center md:mt-14"
         >
-          <Link href="/shop" className="btn-liquid px-12 py-4 text-[10px] tracking-[0.34em]">
+          <Link href="/shop" className="btn-liquid px-8 py-3.5 text-[9px] tracking-[0.26em] sm:px-12 sm:py-4 sm:text-[10px] sm:tracking-[0.34em]">
             Explore All Collection
           </Link>
         </motion.div>

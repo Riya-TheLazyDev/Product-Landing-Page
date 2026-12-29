@@ -40,10 +40,10 @@ export default function Hero() {
   const heroQuote = heroMedia?.quote_text;
   const quoteSizeClass = heroQuote
     ? heroQuote.length > 180
-      ? "text-3xl md:text-5xl"
+      ? "text-2xl sm:text-3xl md:text-5xl"
       : heroQuote.length > 120
-        ? "text-4xl md:text-6xl"
-        : "text-6xl md:text-7xl"
+        ? "text-3xl sm:text-4xl md:text-6xl"
+        : "text-4xl sm:text-5xl md:text-7xl"
     : "";
 
   return (
@@ -77,7 +77,7 @@ export default function Hero() {
         <div className="hero-environment__scrim hero-environment__scrim--readable" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-7xl flex-col justify-center px-4 py-16 sm:px-8 md:min-h-[calc(100dvh-4rem)] lg:px-16">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-7xl flex-col justify-center px-4 py-12 sm:px-8 sm:py-16 md:min-h-[calc(100dvh-4rem)] lg:px-16">
         <motion.div
           className="max-w-2xl"
           initial={{ opacity: 0, y: 28 }}
@@ -128,7 +128,7 @@ export default function Hero() {
         transition={{ delay: 0.4, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-10 sm:px-8 lg:px-16"
       >
-        <div className="trust-glass-bar grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div className="trust-glass-bar grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-6">
           {TRUST_ITEMS.map((item, idx) => (
             <motion.div
               key={item.title}

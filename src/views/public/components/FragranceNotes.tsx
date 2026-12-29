@@ -29,7 +29,7 @@ export default function FragranceNotes() {
       <div className="environment-scene environment-scene--rain" />
       <div className="liquid-blob liquid-blob--gold pointer-events-none absolute -left-20 bottom-0 h-[280px] w-[280px] opacity-25" />
       <motion.div className="container-page relative z-10">
-        <div className="editorial-grid mb-24">
+        <div className="editorial-grid mb-14 md:mb-24">
           <div>
             <span className="subtitle-luxury mb-6 block">Olfactory Pyramid</span>
             <h2 className="heading-section">
@@ -52,7 +52,7 @@ export default function FragranceNotes() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: note.delay, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-liquid glass-shine group relative overflow-hidden rounded-2xl p-8 md:p-10"
+              className="glass-liquid glass-shine group relative overflow-hidden rounded-2xl p-6 sm:p-8 md:p-10"
             >
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_38%_at_50%_0%,rgba(214,195,165,0.055),transparent_62%),linear-gradient(180deg,transparent,rgba(2,4,8,0.28))]" />
               <div className="mb-8 h-[1px] w-full bg-white/5 relative overflow-hidden">

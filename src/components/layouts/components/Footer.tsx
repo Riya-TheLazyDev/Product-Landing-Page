@@ -26,13 +26,13 @@ export default function Footer() {
   };
 
   return (
-    <footer className="glass-premium relative mt-8 overflow-hidden rounded-t-3xl border-t border-white/10 pt-24 pb-12">
+    <footer className="glass-premium relative mt-8 overflow-hidden rounded-t-3xl border-t border-white/10 pt-16 pb-10 sm:pt-20 md:pt-24 md:pb-12">
       <motion.div 
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="container-page mb-16 grid grid-cols-1 gap-10 sm:mb-20 sm:grid-cols-2 sm:gap-12 lg:grid-cols-4"
+        className="container-page mb-12 grid grid-cols-1 gap-10 sm:mb-16 sm:grid-cols-2 sm:gap-12 md:mb-20 lg:grid-cols-4"
       >
         <motion.div variants={itemVariants} className="flex flex-col items-center md:items-start text-center md:text-left">
           {logoUrl ? (
@@ -83,9 +83,9 @@ export default function Footer() {
         </motion.div>
       </motion.div>
 
-      <div className="container-page pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8 text-[9px] uppercase tracking-[0.3em] text-foreground/30 font-bold">
+      <div className="container-page pt-8 sm:pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 text-[9px] uppercase tracking-[0.25em] sm:tracking-[0.3em] text-foreground/30 font-bold text-center md:text-left">
         <p>© 2024 ELEVARA BEAUTY. ALL RIGHTS RESERVED.</p>
-        <div className="flex gap-10">
+        <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 sm:gap-10">
           <a href="#" className="hover:text-foreground cursor-pointer transition-all">Privacy</a>
           <a href="#" className="hover:text-foreground cursor-pointer transition-all">Terms</a>
           <a href="#" className="hover:text-foreground cursor-pointer transition-all">Cookies</a>

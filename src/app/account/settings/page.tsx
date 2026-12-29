@@ -9,18 +9,18 @@ export default function AccountSettingsPage() {
 
   return (
     <AuthGate role="user">
-    <main className="cinematic-page cinematic-section cinematic-section--b min-h-screen pb-20 pt-28">
+    <main className="cinematic-page cinematic-section cinematic-section--b min-h-screen pb-16 pt-24 sm:pb-20 sm:pt-28">
       <div className="environment-scene environment-scene--rain" />
       <div className="container-page relative z-10 max-w-5xl">
         <p className="subtitle-luxury mb-5">Maison Profile</p>
-        <h1 className="title-luxury mb-12 text-5xl text-white md:text-7xl">
+        <h1 className="title-luxury mb-8 sm:mb-12 text-3xl sm:text-5xl text-white md:text-7xl">
           Account Settings
         </h1>
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="glass-liquid rounded-3xl p-6 md:p-10"
+          className="glass-liquid rounded-3xl p-5 sm:p-6 md:p-10"
         >
           <div className="grid gap-6 md:grid-cols-2">
             <label>
@@ -30,7 +30,7 @@ export default function AccountSettingsPage() {
               <input
                 value={profile?.name ?? ""}
                 readOnly
-                className="w-full rounded-full border border-white/[0.08] bg-black/24 px-5 py-4 text-white outline-none"
+                className="w-full min-w-0 truncate rounded-full border border-white/[0.08] bg-black/24 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-white outline-none"
               />
             </label>
             <label>
@@ -40,7 +40,7 @@ export default function AccountSettingsPage() {
               <input
                 value={profile?.email ?? ""}
                 readOnly
-                className="w-full rounded-full border border-white/[0.08] bg-black/24 px-5 py-4 text-white outline-none"
+                className="w-full min-w-0 truncate rounded-full border border-white/[0.08] bg-black/24 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-white outline-none"
               />
             </label>
           </div>

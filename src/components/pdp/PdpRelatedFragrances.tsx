@@ -55,13 +55,13 @@ export default function PdpRelatedFragrances({ items }: Props) {
 
   return (
     <motion.section
-      className="mt-28 md:mt-36 pt-20 md:pt-24 border-t border-white/[0.06]"
+      className="mt-16 sm:mt-24 md:mt-36 pt-12 sm:pt-16 md:pt-24 border-t border-white/[0.06]"
       initial={reduced ? false : { opacity: 0, y: 20 }}
       whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] as const }}
     >
-      <div className="mb-14 md:mb-16 max-w-3xl">
+      <div className="mb-10 sm:mb-14 md:mb-16 max-w-3xl">
         <span className="subtitle-luxury mb-4 block">You May Also Like</span>
         <h2 className="title-luxury text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
           Explore More Fragrances

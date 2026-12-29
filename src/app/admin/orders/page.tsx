@@ -166,9 +166,9 @@ export default function OrdersPage() {
         </div>
 
         {/* Filters & Actions */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row items-center gap-4 flex-1 w-full max-w-4xl">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-4 sm:p-6">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-6">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 flex-1 w-full max-w-4xl">
               <div className="relative flex-1 w-full">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" size={16} />
                 <input
@@ -209,7 +209,7 @@ export default function OrdersPage() {
                 Filter
               </button>
             </div>
-            <div className="flex items-center gap-3 ml-auto">
+            <div className="flex flex-wrap items-center gap-3 xl:ml-auto">
               <button className="flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white/70 transition-all hover:bg-white/[0.05]">
                 <Download size={14} className="text-primary/60" />
                 Export
@@ -332,7 +332,7 @@ export default function OrdersPage() {
             <p className="text-[10px] text-white/20 uppercase tracking-widest font-bold">
               Showing {orders.length} order{orders.length === 1 ? "" : "s"}
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
                <button className="p-2 rounded-lg border border-white/[0.05] text-white/20 hover:text-white transition-all">
                   <ChevronLeft size={16} />
                </button>

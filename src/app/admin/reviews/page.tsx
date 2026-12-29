@@ -196,7 +196,7 @@ export default function ReviewsPage() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid gap-4 grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
           {ANALYTICS_CARDS.map((card, i) => (
             <motion.div
               key={card.label}
@@ -230,9 +230,9 @@ export default function ReviewsPage() {
         </div>
 
         {/* Filters & Actions */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6">
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row items-center gap-4 flex-1 w-full max-w-5xl">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-4 sm:p-6">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-6">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 flex-1 w-full max-w-5xl">
               <div className="relative flex-1 w-full">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" size={16} />
                 <input
@@ -267,7 +267,7 @@ export default function ReviewsPage() {
                 More Filters
               </button>
             </div>
-            <div className="flex items-center gap-3 ml-auto">
+            <div className="flex items-center gap-3 xl:ml-auto">
                <button className="flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white/70 transition-all hover:bg-white/[0.05]">
                  <Download size={14} className="text-primary/60" />
                  Export
@@ -354,7 +354,7 @@ export default function ReviewsPage() {
                     </td>
                     <td className="py-4 px-4 text-[10px] text-white/50 leading-snug whitespace-pre-line">{review.date}</td>
                     <td className="py-4 px-4">
-                      <div className="flex items-center justify-center gap-1.5 opacity-60 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center justify-center gap-1.5 opacity-100 md:opacity-60 md:group-hover:opacity-100 transition-opacity">
                         <button className="p-2 rounded-lg bg-white/[0.03] border border-white/[0.05] text-white/60 hover:text-primary transition-all">
                           <Eye size={14} />
                         </button>
@@ -393,7 +393,7 @@ export default function ReviewsPage() {
           {/* Pagination */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/[0.05] pt-8">
             <p className="text-[10px] text-white/20 uppercase tracking-widest font-bold">Showing 1 to 10 of 1,246 reviews</p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
                <button className="p-2 rounded-lg border border-white/[0.05] text-white/20 hover:text-white transition-all">
                   <ChevronLeft size={16} />
                </button>
@@ -423,7 +423,7 @@ export default function ReviewsPage() {
         <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6">
           <h3 className="text-sm font-serif text-white tracking-wide mb-6">Rating Distribution</h3>
           
-          <div className="flex items-center gap-6">
+          <div className="flex flex-col sm:flex-row items-center gap-6">
             <div className="relative flex justify-center shrink-0">
               <svg viewBox="0 0 100 100" className="w-28 h-28 -rotate-90">
                 <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="14" />

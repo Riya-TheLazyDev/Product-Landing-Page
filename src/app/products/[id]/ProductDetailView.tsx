@@ -52,7 +52,7 @@ export default function ProductDetailView({ product, relatedProducts }: Props) {
       <div className="container-page">
         <Link
           href="/#shop"
-          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/40 hover:text-primary transition-colors mb-12 group"
+            className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/40 hover:text-primary transition-colors mb-8 sm:mb-12 group"
         >
           <ArrowLeft
             size={14}
@@ -83,7 +83,7 @@ export default function ProductDetailView({ product, relatedProducts }: Props) {
               {product.name}
             </h1>
 
-            <div className="flex items-center gap-6 mb-8 pb-8 border-b border-white/5">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-6 sm:mb-8 pb-6 sm:pb-8 border-b border-white/5">
               <p className="text-3xl font-serif text-primary">
                 ${displayPrice.toFixed(2)}
               </p>
@@ -107,12 +107,12 @@ export default function ProductDetailView({ product, relatedProducts }: Props) {
               </div>
             </div>
 
-            <p className="text-white/60 text-lg leading-relaxed mb-10 font-light max-w-lg">
+            <p className="text-white/60 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 font-light max-w-lg">
               {product.description ||
                 "A meticulously crafted essence designed to revitalize your skin's natural radiance. Infused with liquid glass technology and premium botanical extracts."}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+            <div className="grid grid-cols-3 gap-3 sm:gap-6 mb-8 sm:mb-12">
               {[
                 { icon: Shield, text: "Pure Ingredients" },
                 { icon: Truck, text: "Global Shipping" },
@@ -120,12 +120,12 @@ export default function ProductDetailView({ product, relatedProducts }: Props) {
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex flex-col items-center sm:items-start gap-3"
+                  className="flex flex-col items-center text-center sm:items-start sm:text-left gap-2 sm:gap-3 min-w-0"
                 >
                   <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-primary">
                     <item.icon size={18} />
                   </div>
-                  <span className="text-[10px] uppercase tracking-widest text-white/40 font-bold">
+                  <span className="text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-white/40 font-bold">
                     {item.text}
                   </span>
                 </div>

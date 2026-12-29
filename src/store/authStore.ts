@@ -27,6 +27,7 @@ interface AuthState {
   error: string | null;
   users: StoredUser[];
   hydrated: boolean;
+  activeUserId: string | null;
 
   // Actions
   login: (email: string, password: string, role: AuthRole) => Promise<AuthProfile>;

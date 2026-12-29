@@ -212,7 +212,7 @@ export default function CouponsPage() {
               Create, manage and track all coupons and discounts
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button className="flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-white/70 transition-all hover:bg-white/[0.05]">
               <Download size={14} className="text-primary/60" />
               Export
@@ -262,9 +262,9 @@ export default function CouponsPage() {
         </div>
 
         {/* Filters & Actions */}
-        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6">
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row items-center gap-4 flex-1 w-full max-w-5xl">
+        <div className="rounded-3xl border border-white/[0.05] bg-white/[0.01] p-4 sm:p-6">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-6">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 flex-1 w-full max-w-5xl">
               <div className="relative flex-1 w-full">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20" size={16} />
                 <input
@@ -391,7 +391,7 @@ export default function CouponsPage() {
           {/* Pagination */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/[0.05] pt-8">
             <p className="text-[10px] text-white/20 uppercase tracking-widest font-bold">Showing 1 to 10 of 24 coupons</p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
                <button className="p-2 rounded-lg border border-white/[0.05] text-white/20 hover:text-white transition-all">
                   <ChevronLeft size={16} />
                </button>
@@ -426,8 +426,8 @@ export default function CouponsPage() {
             </select>
           </div>
           
-          <div className="relative h-32 w-full mt-4">
-            <div className="absolute inset-0 flex flex-col justify-between opacity-5">
+          <div className="relative h-40 w-full mt-4 pl-7 pb-6">
+            <div className="absolute inset-y-0 left-7 right-0 bottom-6 flex flex-col justify-between opacity-5">
               {[1, 2, 3, 4, 5].map(i => <div key={i} className="h-[1px] w-full bg-white" />)}
             </div>
             <svg viewBox="0 0 400 150" className="w-full h-full overflow-visible">
@@ -455,7 +455,7 @@ export default function CouponsPage() {
               <rect x="360" y="-15" width="40" height="18" rx="4" fill="rgba(214, 195, 165, 0.1)" stroke="rgba(214, 195, 165, 0.3)" />
               <text x="380" y="-3" fill="rgba(214, 195, 165, 1)" fontSize="9" fontWeight="bold" textAnchor="middle">8,452</text>
             </svg>
-            <div className="absolute -left-6 inset-y-0 flex flex-col justify-between text-[8px] text-white/20 font-bold text-right pr-2">
+            <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[8px] text-white/25 font-bold text-right w-6 pr-1">
                <span>10K</span>
                <span>8K</span>
                <span>6K</span>
@@ -463,7 +463,7 @@ export default function CouponsPage() {
                <span>2K</span>
                <span>0</span>
             </div>
-            <div className="absolute -bottom-6 inset-x-0 flex justify-between text-[8px] text-white/20 font-bold uppercase pl-2">
+            <div className="absolute bottom-0 left-7 right-0 flex justify-between text-[8px] text-white/25 font-bold uppercase pl-1">
                <span>May 1</span>
                <span>May 8</span>
                <span>May 15</span>
@@ -606,7 +606,7 @@ export default function CouponsPage() {
                 </button>
               </div>
               
-              <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+              <div className="p-5 sm:p-6 space-y-6 max-h-[70dvh] overflow-y-auto custom-scrollbar">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-[10px] uppercase tracking-widest text-white/40 font-bold">Coupon Code</label>

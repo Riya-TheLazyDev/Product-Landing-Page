@@ -45,7 +45,7 @@
 
   body {
     @apply bg-background text-foreground antialiased font-sans selection:bg-primary/25;
-    overflow-x: hidden;
+    overflow-x: clip;
     background:
       radial-gradient(ellipse 75% 55% at 15% -8%, rgba(var(--cin-obsidian-rgb), 0.22), transparent 58%),
       radial-gradient(ellipse 65% 50% at 88% 12%, rgba(var(--cin-charcoal-rgb), 0.14), transparent 52%),
@@ -792,11 +792,11 @@
   }
 
   .trust-glass-bar {
-    @apply glass-clear rounded-[2rem] px-6 py-8 md:px-10 md:py-10;
+    @apply glass-clear rounded-[1.5rem] px-4 py-5 sm:rounded-[2rem] sm:px-6 sm:py-8 md:px-10 md:py-10;
   }
 
   .trust-glass-item {
-    @apply relative rounded-2xl border border-white/[0.1] p-5 transition-all duration-700;
+    @apply relative rounded-2xl border border-white/[0.1] p-4 transition-all duration-700 sm:p-5;
     background: linear-gradient(180deg,
         rgba(255, 255, 255, 0.08) 0%,
         rgba(255, 255, 255, 0.02) 100%);
@@ -808,7 +808,19 @@
 
   .page-hero-fullbleed {
     @apply relative isolate overflow-hidden;
-    min-height: min(72vh, 820px);
+    min-height: min(58vh, 520px);
+  }
+
+  @media (min-width: 640px) {
+    .page-hero-fullbleed {
+      min-height: min(65vh, 660px);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .page-hero-fullbleed {
+      min-height: min(72vh, 820px);
+    }
   }
 
   .page-hero-fullbleed__media {
@@ -825,7 +837,7 @@
   }
 
   .page-hero-fullbleed__content {
-    @apply relative z-10 flex min-h-[inherit] flex-col justify-center container-page py-24 md:py-32;
+    @apply relative z-10 flex min-h-[inherit] flex-col justify-center container-page py-16 sm:py-20 md:py-32;
   }
 
   .text-mood-gradient {
@@ -848,15 +860,21 @@
   }
 
   .collection-panel {
-    @apply glass-clear rounded-[1.35rem] border border-white/[0.1] p-4 sm:p-6 md:p-8;
+    @apply glass-clear rounded-[1.35rem] border border-white/[0.1] p-3 sm:p-6 md:p-8;
   }
 
   .collection-grid {
-    @apply grid gap-4 sm:gap-5;
+    @apply grid gap-3 sm:gap-5;
   }
 
   .collection-grid--home {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  @media (min-width: 375px) {
+    .collection-grid--home {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 768px) {
@@ -940,17 +958,17 @@
   }
 
   .collection-card__footer {
-    @apply absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-4 pt-10;
+    @apply absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-3 pb-3 pt-8 sm:px-4 sm:pb-4 sm:pt-10;
   }
 
   .collection-card__wishlist {
-    @apply absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 transition duration-500 hover:border-primary/40;
+    @apply absolute right-2.5 top-2.5 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 transition duration-500 hover:border-primary/40 sm:right-3 sm:top-3;
     background: rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(8px);
   }
 
   .collection-card__add {
-    @apply absolute bottom-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white transition duration-500;
+    @apply absolute bottom-2.5 right-2.5 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white transition duration-500 sm:bottom-4 sm:right-4 sm:h-9 sm:w-9;
     background: linear-gradient(180deg,
         rgba(255, 255, 255, 0.14) 0%,
         rgba(255, 255, 255, 0.04) 100%);
@@ -1098,7 +1116,7 @@
 
   /* Haute Couture Button */
   .btn-luxury {
-    @apply btn-liquid rounded-full px-12 py-4;
+    @apply btn-liquid rounded-full px-6 py-3.5 sm:px-10 sm:py-4 md:px-12;
   }
 
   .btn-luxury:hover {
@@ -1195,6 +1213,7 @@
 /* Fix for possible layout shift on headers */
 html {
   scrollbar-gutter: stable;
+  overflow-x: clip;
 }
 
 /* Elevāra Admin Luxury Dropdown Styling */

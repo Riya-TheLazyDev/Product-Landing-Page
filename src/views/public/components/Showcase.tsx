@@ -34,14 +34,14 @@ export default function Showcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="title-luxury text-5xl text-white md:text-7xl lg:text-8xl"
+            className="title-luxury text-3xl text-white sm:text-5xl md:text-7xl lg:text-8xl"
           >
             A symphony of <br />
             <span className="text-primary/25 italic">senses</span>
           </motion.h2>
         </div>
 
-        <div className="relative flex h-[min(72vh,720px)] items-center justify-center md:h-[min(78vh,820px)]">
+        <div className="relative flex h-[min(56vh,420px)] items-center justify-center sm:h-[min(72vh,720px)] md:h-[min(78vh,820px)]">
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[min(90vw,920px)] w-[min(90vw,920px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/[0.035] blur-[100px]" />
 
           <motion.div

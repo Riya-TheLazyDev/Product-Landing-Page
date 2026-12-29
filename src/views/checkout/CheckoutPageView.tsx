@@ -195,7 +195,7 @@ export default function CheckoutPageView() {
 
   return (
     <AuthGate role="user">
-    <div className="cinematic-page cinematic-section cinematic-section--b min-h-screen pb-24 pt-28">
+    <div className="cinematic-page cinematic-section cinematic-section--b min-h-screen pb-16 pt-24 sm:pb-24 sm:pt-28">
       <div className="container-page">
         <Link
           href="/cart"
@@ -264,10 +264,10 @@ export default function CheckoutPageView() {
                       <h2 className="font-serif text-2xl text-white tracking-wide">
                         Review
                       </h2>
-                      <div className="grid gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 text-sm">
+                      <div className="grid gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 sm:p-6 text-sm">
                         <div className="flex justify-between gap-4 text-white/45">
-                          <span>Email</span>
-                          <span className="text-white/85 text-right">{d.email}</span>
+                          <span className="shrink-0">Email</span>
+                          <span className="text-white/85 text-right min-w-0 break-all">{d.email}</span>
                         </div>
                         {selectedContactId ? (
                           <div className="flex justify-between gap-4 text-white/45">
@@ -355,7 +355,7 @@ export default function CheckoutPageView() {
                   type="button"
                   disabled={busy}
                   onClick={() => void handlePrimary()}
-                  className="shine-sweep rounded-full border border-primary/35 bg-primary/10 px-8 py-3.5 text-[10px] font-bold uppercase tracking-[0.32em] text-primary transition-all duration-700 hover:bg-primary/15 hover:shadow-[0_0_40px_-12px_rgba(214,195,165,0.35)] disabled:opacity-40 lg:hidden"
+                  className="shine-sweep rounded-full border border-primary/35 bg-primary/10 px-6 py-3.5 text-[9px] font-bold uppercase tracking-[0.22em] text-primary transition-all duration-700 hover:bg-primary/15 hover:shadow-[0_0_40px_-12px_rgba(214,195,165,0.35)] disabled:opacity-40 sm:px-8 sm:text-[10px] sm:tracking-[0.32em] lg:hidden"
                 >
                   {checkoutStep >= 3
                     ? PRIMARY_LABELS[3]

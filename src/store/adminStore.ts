@@ -129,17 +129,17 @@ export const useAdminStore = create<AdminState>((set, get) => ({
   // Table updates
   updateProductInTable: (id, updates) =>
     set((s) => ({
-      products: s.products.map((p) => (p.id === id ? { ...p, ...updates } : p)),
+      products: s.products.map((p) => (String(p.id) === id ? { ...p, ...updates } : p)),
     })),
 
   deleteProductFromTable: (id) =>
     set((s) => ({
-      products: s.products.filter((p) => p.id !== id),
+      products: s.products.filter((p) => String(p.id) !== id),
     })),
 
   updateOrderStatusInTable: (id, status) =>
     set((s) => ({
-      orders: s.orders.map((o) => (o.id === id ? { ...o, status } : o)),
+      orders: s.orders.map((o) => (String(o.id) === id ? { ...o, status } : o)),
     })),
 
   // Async Mock Bulk Actions
@@ -148,7 +148,7 @@ export const useAdminStore = create<AdminState>((set, get) => ({
     return new Promise((resolve) => {
       setTimeout(() => {
         set((s) => ({
-          orders: s.orders.map((o) => (ids.includes(o.id) ? { ...o, status: newStatus } : o)),
+          orders: s.orders.map((o) => (ids.includes(String(o.id)) ? { ...o, status: newStatus } : o)),
           selectedRows: [],
           loading: false,
         }));

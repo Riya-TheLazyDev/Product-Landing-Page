@@ -37,7 +37,7 @@ export default function BlogDetailPage() {
   return (
     <main ref={containerRef} className="cinematic-page min-h-screen text-white selection:bg-[#D4AF37]/30">
       {/* Cinematic Hero Section */}
-      <section className="relative h-[85vh] w-full overflow-hidden">
+      <section className="relative min-h-[65vh] sm:h-[80vh] lg:h-[85vh] w-full overflow-hidden flex flex-col justify-end">
         <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
           <Image
             src={blog.image}
@@ -49,8 +49,8 @@ export default function BlogDetailPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#010102] via-[#010102]/60 to-[#010102]/20" />
         </motion.div>
         
-        <div className="absolute inset-0 z-10 flex flex-col justify-end pb-24">
-          <div className="container-page px-6 lg:px-12 max-w-5xl mx-auto w-full">
+        <div className="relative z-10 flex flex-col justify-end pb-12 pt-24 sm:pb-20 md:pb-24">
+          <div className="container-page max-w-5xl mx-auto w-full">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -61,7 +61,7 @@ export default function BlogDetailPage() {
                 Back to Journal
               </Link>
               
-              <div className="flex flex-wrap items-center gap-6 mb-8 border-l border-[#D4AF37]/50 pl-6">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-6 mb-6 sm:mb-8 border-l border-[#D4AF37]/50 pl-4 sm:pl-6">
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
                   {blog.category}
                 </span>
@@ -76,7 +76,7 @@ export default function BlogDetailPage() {
                 </span>
               </div>
 
-              <h1 className="text-[clamp(2.5rem,6vw,5.5rem)] font-serif font-light leading-[1.05] tracking-tight mb-8">
+              <h1 className="text-[clamp(1.85rem,6vw,5.5rem)] font-serif font-light leading-[1.05] tracking-tight mb-4 sm:mb-8">
                 {blog.title}
               </h1>
             </motion.div>
@@ -85,8 +85,8 @@ export default function BlogDetailPage() {
       </section>
 
       {/* Editorial Content Section */}
-      <section className="cinematic-section cinematic-section--b relative z-20 py-24">
-        <div className="container-page px-6 lg:px-12 max-w-3xl mx-auto">
+      <section className="cinematic-section cinematic-section--b relative z-20 py-14 sm:py-20 md:py-24">
+        <div className="container-page max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -94,12 +94,12 @@ export default function BlogDetailPage() {
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
             className="prose prose-invert prose-lg md:prose-xl max-w-none"
           >
-            <p className="text-2xl md:text-3xl text-white/90 leading-[1.6] font-serif font-light mb-16 italic">
+            <p className="text-xl sm:text-2xl md:text-3xl text-white/90 leading-[1.6] font-serif font-light mb-10 sm:mb-16 italic">
               "{blog.excerpt}"
             </p>
             
             <div className="text-white/70 leading-[1.8] font-light tracking-wide space-y-12">
-              <p className="first-letter:text-7xl first-letter:font-serif first-letter:text-[#D4AF37] first-letter:float-left first-letter:mr-6 first-letter:mt-2">
+              <p className="first-letter:text-5xl sm:first-letter:text-7xl first-letter:font-serif first-letter:text-[#D4AF37] first-letter:float-left first-letter:mr-3 sm:first-letter:mr-6 first-letter:mt-1 sm:first-letter:mt-2">
                 {blog.content}
               </p>
               
@@ -108,7 +108,7 @@ export default function BlogDetailPage() {
               </p>
 
               {/* Immersive Inline Visual */}
-              <figure className="my-20 relative h-[60vh] w-full rounded-[2rem] overflow-hidden group">
+              <figure className="my-10 sm:my-16 md:my-20 relative h-[40vh] sm:h-[50vh] md:h-[60vh] w-full rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden group">
                 <Image
                   src={blog.image}
                   alt="Editorial visual"
@@ -126,9 +126,9 @@ export default function BlogDetailPage() {
               </p>
 
               {/* Luxury Quote Block */}
-              <blockquote className="my-20 p-12 border border-white/5 bg-white/[0.02] rounded-3xl backdrop-blur-sm relative overflow-hidden">
+              <blockquote className="my-10 sm:my-16 md:my-20 p-6 sm:p-10 md:p-12 border border-white/5 bg-white/[0.02] rounded-3xl backdrop-blur-sm relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-30" />
-                <p className="text-2xl md:text-3xl font-serif text-white/90 italic leading-relaxed text-center">
+                <p className="text-lg sm:text-2xl md:text-3xl font-serif text-white/90 italic leading-relaxed text-center">
                   "A true fragrance does not just smell beautiful—it alters the atmosphere of a room and the architecture of a memory."
                 </p>
                 <footer className="mt-8 text-center text-[10px] uppercase tracking-[0.3em] text-[#D4AF37]">
@@ -153,10 +153,10 @@ export default function BlogDetailPage() {
       </section>
 
       {/* Related Stories */}
-      <section className="cinematic-section cinematic-section--c relative overflow-hidden py-32">
+      <section className="cinematic-section cinematic-section--c relative overflow-hidden py-16 sm:py-24 md:py-32">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         
-        <div className="container-page px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="container-page max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
             <div>
               <h2 className="text-4xl md:text-5xl font-serif font-light text-white mb-4">Further Reading</h2>

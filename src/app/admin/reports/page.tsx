@@ -132,12 +132,12 @@ export default function ReportsPage() {
         <div className="grid gap-6 lg:grid-cols-3">
           
           {/* Sales Overview Line Chart */}
-          <div className="lg:col-span-2 rounded-3xl border border-white/[0.05] bg-white/[0.01] p-6 flex flex-col justify-between">
-             <div className="flex items-center justify-between mb-6">
+          <div className="lg:col-span-2 rounded-3xl border border-white/[0.05] bg-white/[0.01] p-4 sm:p-6 flex flex-col justify-between">
+             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div>
                    <h3 className="text-sm font-serif text-white tracking-wide">Sales Overview</h3>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                    <div className="flex items-center gap-4 text-[9px] font-bold uppercase tracking-widest">
                       <span className="flex items-center gap-1.5 text-white/60"><div className="h-2 w-2 rounded-full bg-primary" /> Revenue (₹)</span>
                       <span className="flex items-center gap-1.5 text-white/60"><div className="h-2 w-2 rounded-full bg-blue-500" /> Orders</span>
@@ -154,9 +154,9 @@ export default function ReportsPage() {
                 </div>
              </div>
 
-             <div className="relative h-64 w-full px-2">
+             <div className="relative h-56 sm:h-64 w-full pl-9 pr-6 pb-6">
                 {/* Horizontal grid lines */}
-                <div className="absolute inset-0 flex flex-col justify-between opacity-5 pointer-events-none">
+                <div className="absolute left-9 right-6 top-0 bottom-6 flex flex-col justify-between opacity-5 pointer-events-none">
                    {[1,2,3,4,5].map(i => <div key={i} className="h-[1px] w-full bg-white" />)}
                 </div>
 
@@ -189,16 +189,16 @@ export default function ReportsPage() {
                 </svg>
 
                 {/* Left Y Axis */}
-                <div className="absolute left-[-2rem] inset-y-0 flex flex-col justify-between text-[7px] text-white/20 font-bold text-right pr-2">
-                   <span>₹1,00,000</span>
-                   <span>₹80,000</span>
-                   <span>₹60,000</span>
-                   <span>₹40,000</span>
-                   <span>₹20,000</span>
+                <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[7px] text-white/25 font-bold text-right w-8 pr-1">
+                   <span>₹1L</span>
+                   <span>₹80K</span>
+                   <span>₹60K</span>
+                   <span>₹40K</span>
+                   <span>₹20K</span>
                    <span>₹0</span>
                 </div>
                 {/* Right Y Axis */}
-                <div className="absolute right-[-1.5rem] inset-y-0 flex flex-col justify-between text-[7px] text-white/20 font-bold text-left pl-2">
+                <div className="absolute right-0 top-0 bottom-6 flex flex-col justify-between text-[7px] text-white/25 font-bold text-left w-5 pl-1">
                    <span>500</span>
                    <span>400</span>
                    <span>300</span>
@@ -207,7 +207,7 @@ export default function ReportsPage() {
                    <span>0</span>
                 </div>
                 {/* X Axis */}
-                <div className="absolute -bottom-6 inset-x-0 flex justify-between text-[7px] text-white/20 font-bold uppercase px-2">
+                <div className="absolute bottom-0 left-9 right-6 flex justify-between text-[6.5px] sm:text-[7px] text-white/25 font-bold uppercase px-1">
                    <span>May 1</span>
                    <span>May 5</span>
                    <span>May 9</span>
@@ -316,7 +316,7 @@ export default function ReportsPage() {
              <div className="flex items-center justify-between mb-4 border-b border-white/[0.05] pb-3">
                 <h3 className="text-sm font-serif text-white tracking-wide">Customer Overview</h3>
              </div>
-             <div className="grid grid-cols-2 gap-4 flex-1">
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
                 {CUSTOMER_STATS.map((stat, idx) => (
                   <div key={idx} className="p-3.5 rounded-xl border border-white/[0.03] bg-white/[0.01] hover:bg-white/[0.02] transition-colors flex flex-col justify-between">
                      <div>
@@ -377,8 +377,8 @@ export default function ReportsPage() {
               </select>
            </div>
            
-           <div className="relative h-44 w-full px-2">
-              <div className="absolute inset-0 flex flex-col justify-between opacity-5 pointer-events-none">
+           <div className="relative h-44 w-full pl-7 pr-1 pb-6">
+              <div className="absolute left-7 right-1 top-0 bottom-6 flex flex-col justify-between opacity-5 pointer-events-none">
                  {[1,2,3].map(i => <div key={i} className="h-[1px] w-full bg-white" />)}
               </div>
               
@@ -404,13 +404,13 @@ export default function ReportsPage() {
                  />
               </svg>
               
-              <div className="absolute -left-6 inset-y-0 flex flex-col justify-between text-[7px] text-white/20 font-bold text-right pr-2">
+              <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[7px] text-white/25 font-bold text-right w-6 pr-1">
                  <span>₹15L</span>
                  <span>₹10L</span>
                  <span>₹5L</span>
                  <span>₹0</span>
               </div>
-              <div className="absolute -bottom-6 inset-x-0 flex justify-between text-[7px] text-white/20 font-bold uppercase pl-2">
+              <div className="absolute bottom-0 left-7 right-1 flex justify-between text-[6px] sm:text-[7px] text-white/25 font-bold uppercase">
                  {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map(m => (
                     <span key={m}>{m}</span>
                  ))}
@@ -432,8 +432,8 @@ export default function ReportsPage() {
               </select>
            </div>
            
-           <div className="relative h-44 w-full mt-4 flex items-end justify-between px-2">
-              <div className="absolute inset-x-0 inset-y-0 flex flex-col justify-between opacity-5 pointer-events-none">
+           <div className="relative h-44 w-full mt-4 flex items-end justify-between pl-7 pr-2">
+              <div className="absolute left-7 right-2 inset-y-0 flex flex-col justify-between opacity-5 pointer-events-none">
                  {[1,2,3,4,5].map(i => <div key={i} className="h-[1px] w-full bg-white" />)}
               </div>
 
@@ -459,7 +459,7 @@ export default function ReportsPage() {
                 </div>
               ))}
 
-              <div className="absolute -left-6 inset-y-0 flex flex-col justify-between text-[7px] text-white/20 font-bold text-right pr-2">
+              <div className="absolute left-0 inset-y-0 flex flex-col justify-between text-[7px] text-white/25 font-bold text-right w-6 pr-1 pb-5">
                  <span>₹10L</span>
                  <span>₹8L</span>
                  <span>₹6L</span>

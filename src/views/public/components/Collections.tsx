@@ -91,7 +91,7 @@ export default function Collections() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="glass-clear glass-clear--card relative min-h-[320px] overflow-hidden p-10 md:min-h-[380px]"
+            className="glass-clear glass-clear--card relative min-h-[280px] overflow-hidden p-6 sm:min-h-[320px] sm:p-10 md:min-h-[380px]"
           >
             <div className="absolute inset-0">
               <Image
@@ -125,14 +125,14 @@ export default function Collections() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="glass-clear glass-clear--card relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden p-8 md:min-h-[380px]"
+            className="glass-clear glass-clear--card relative flex min-h-[280px] flex-col items-center justify-center overflow-hidden p-6 sm:min-h-[320px] sm:p-8 md:min-h-[380px]"
           >
             <div className="absolute inset-0">
               <Image
                 src="/assets/product.jpeg"
                 alt="Luxe Noir bestseller"
                 fill
-                className="object-contain p-12 opacity-90"
+                className="object-contain p-8 opacity-90 sm:p-12"
               />
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(140,72,210,0.25),transparent_65%)]" />
             </div>

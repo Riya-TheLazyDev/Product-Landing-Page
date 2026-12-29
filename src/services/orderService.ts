@@ -1,11 +1,10 @@
 import apiClient, { ApiResponse } from "./apiClient";
-import type { Order, AdminOrderStats } from "@/data/orders";
+import type { Order, AdminOrderRow, AdminOrderStats } from "@/data/orders";
 import {
   ApiOrder,
   mapApiOrder,
   toAdminOrderRow,
   CreateOrderPayload,
-  AdminOrderRow,
 } from "@/lib/orderMapper";
 import { notifyProductCatalogChanged } from "@/lib/productCatalog";
 

@@ -127,7 +127,7 @@ export default function CheckoutOrderSummary({
   );
 
   return (
-    <aside className="relative h-fit overflow-hidden rounded-[2rem] border border-white/[0.07] bg-[rgba(6,8,16,0.65)] p-6 sm:p-8 shadow-[0_36px_100px_-48px_rgba(0,0,0,0.88)] backdrop-blur-2xl lg:sticky lg:top-28">
+    <aside className="relative h-fit overflow-hidden rounded-[2rem] border border-white/[0.07] bg-[rgba(6,8,16,0.65)] p-5 sm:p-8 shadow-[0_36px_100px_-48px_rgba(0,0,0,0.88)] backdrop-blur-2xl lg:sticky lg:top-28">
       <div className="pointer-events-none absolute -left-24 -top-24 h-56 w-56 rounded-full bg-primary/[0.07] blur-3xl" />
       <div className="relative">
         <h2 className="font-serif text-2xl text-white mb-2 tracking-wide">

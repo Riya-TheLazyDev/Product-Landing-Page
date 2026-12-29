@@ -21,7 +21,7 @@ export default function ShopPage() {
     <div className="cinematic-page min-h-screen">
       <ShopHero />
 
-      <main className="cinematic-section cinematic-section--b relative overflow-hidden py-12 sm:py-16 md:py-20">
+      <main className="cinematic-section cinematic-section--b relative overflow-x-clip py-12 sm:py-16 md:py-20">
         <div className="environment-scene environment-scene--waterfall" />
         <div className="container-page relative z-10">
           <div className="flex flex-col items-start gap-10 lg:flex-row lg:gap-16">
@@ -59,7 +59,7 @@ export default function ShopPage() {
                 />
               </ProductCollectionsSection>
 
-              <div className="mt-16 flex flex-wrap items-center justify-center gap-6 sm:mt-24 sm:gap-12">
+              <div className="mt-12 flex flex-wrap items-center justify-center gap-4 sm:mt-24 sm:gap-12">
                 <button
                   type="button"
                   className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/20 transition-all hover:text-white"

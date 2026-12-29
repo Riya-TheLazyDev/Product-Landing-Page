@@ -24,6 +24,7 @@ import {
   User,
   ChevronDown,
   Menu,
+  X,
 } from "lucide-react";
 import { useAuthStore } from "@/stores/auth-store";
 import AuthGate from "@/components/auth/AuthGate";
@@ -45,35 +46,56 @@ const SIDEBAR_ITEMS = [
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const pathname = usePathname();
   const profile = useAuthStore((s) => s.profile);
   const logout = useAuthStore((s) => s.logout);
 
-  // Auto-close sidebar on mobile
+  // Sync sidebar state with viewport breakpoint
   useEffect(() => {
     setMounted(true);
     const handleResize = () => {
-      if (window.innerWidth < 1024) setIsSidebarOpen(false);
-      else setIsSidebarOpen(true);
+      const desktop = window.innerWidth >= 1024;
+      setIsDesktop(desktop);
+      setIsSidebarOpen(desktop);
     };
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  // Close mobile drawer when route changes
+  useEffect(() => {
+    if (!isDesktop) {
+      setIsSidebarOpen(false);
+    }
+  }, [pathname, isDesktop]);
+
+  // Prevent background scrolling when mobile drawer is open
+  useEffect(() => {
+    if (!isDesktop && isSidebarOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isDesktop, isSidebarOpen]);
+
   return (
     <AuthGate role="admin">
     <div className="flex min-h-screen bg-[#050308] font-sans text-white selection:bg-primary/20">
       {/* Sidebar Overlay for Mobile */}
       <AnimatePresence>
-        {!isSidebarOpen && (
+        {!isDesktop && isSidebarOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setIsSidebarOpen(true)}
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+            onClick={() => setIsSidebarOpen(false)}
+            className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
           />
         )}
       </AnimatePresence>
@@ -81,11 +103,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Sidebar */}
       <motion.aside
         initial={false}
-        animate={{
-          width: isSidebarOpen ? "280px" : "0px",
-          x: isSidebarOpen ? 0 : -280,
-        }}
-        className="fixed inset-y-0 left-0 z-50 flex flex-col bg-[#050308] border-r border-white/[0.05] lg:relative lg:translate-x-0 overflow-hidden"
+        animate={
+          isDesktop
+            ? { width: "280px", x: 0 }
+            : { width: "min(280px, 85vw)", x: isSidebarOpen ? 0 : -320 }
+        }
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#050308] border-r border-white/[0.05] overflow-hidden shrink-0 lg:sticky lg:top-0 lg:h-screen lg:w-[280px] lg:translate-x-0 ${
+          !isDesktop && !isSidebarOpen ? "pointer-events-none" : ""
+        }`}
       >
         {/* Sidebar Background Image & Overlay */}
         <div className="absolute inset-0 z-0">
@@ -98,7 +124,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050308] to-transparent" />
         </div>
 
-        <div className="relative z-10 flex h-20 items-center justify-center border-b border-white/[0.05] px-8">
+        <div className="relative z-10 flex h-16 sm:h-20 items-center justify-between border-b border-white/[0.05] px-6 lg:justify-center lg:px-8">
           <Link href="/admin/dashboard" className="flex flex-col items-center">
             <h1 className="text-lg font-serif tracking-[0.3em] uppercase text-primary">
               ELEVARA
@@ -107,6 +133,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               Fragrances
             </span>
           </Link>
+          <button
+            type="button"
+            onClick={() => setIsSidebarOpen(false)}
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-white/50 hover:bg-white/[0.05] hover:text-white lg:hidden"
+            aria-label="Close sidebar"
+          >
+            <X size={18} />
+          </button>
         </div>
 
         <nav className="relative z-10 flex-1 overflow-y-auto px-4 py-8 space-y-1 custom-scrollbar">
@@ -116,6 +150,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Link
                 key={item.id}
                 href={item.href}
+                onClick={() => {
+                  if (!isDesktop) setIsSidebarOpen(false);
+                }}
                 className={`flex items-center gap-4 rounded-xl px-4 py-3.5 transition-all duration-300 group ${
                   isActive
                     ? "bg-white/[0.05] text-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
@@ -158,15 +195,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Navbar */}
-        <header className="sticky top-0 z-40 h-20 bg-[#050308]/80 backdrop-blur-md border-b border-white/[0.05] px-6 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <header className="sticky top-0 z-30 h-16 sm:h-20 bg-[#050308]/85 backdrop-blur-md border-b border-white/[0.05] px-4 sm:px-6 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <button
+              type="button"
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className="flex items-center gap-3 lg:hidden text-white/60 hover:text-white"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white/60 hover:bg-white/[0.05] hover:text-white lg:hidden"
+              aria-label="Toggle sidebar"
             >
               <Menu size={20} />
             </button>
-            <h2 className="text-lg font-serif text-white tracking-wide hidden sm:block">
+            <h2 className="text-base sm:text-lg font-serif text-white tracking-wide truncate">
               {SIDEBAR_ITEMS.find(item => item.href === pathname)?.label || "Admin"}
             </h2>
           </div>
@@ -209,10 +248,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </header>
 
         {/* Scrollable Page Content */}
-        <main className="flex-1 overflow-y-auto overflow-x-hidden p-6 lg:p-10 custom-scrollbar">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-10 custom-scrollbar">
           {children}
           
-          <footer className="mt-20 py-8 border-t border-white/[0.05] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <footer className="mt-12 sm:mt-20 py-6 sm:py-8 border-t border-white/[0.05] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <p className="text-[10px] uppercase tracking-[0.2em] text-white/20">
               © 2025 Elevāra Fragrances. All rights reserved.
             </p>

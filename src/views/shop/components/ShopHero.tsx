@@ -13,10 +13,10 @@ export default function ShopHero() {
   const shopQuote = shopBanner?.quote_text;
   const quoteSizeClass = shopQuote
     ? shopQuote.length > 180
-      ? "text-3xl md:text-4xl"
+      ? "text-2xl sm:text-3xl md:text-4xl"
       : shopQuote.length > 120
-        ? "text-4xl md:text-5xl"
-        : "text-5xl md:text-6xl"
+        ? "text-3xl sm:text-4xl md:text-5xl"
+        : "text-3xl sm:text-5xl md:text-6xl"
     : "";
 
   return (
